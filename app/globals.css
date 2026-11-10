@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+/* Dark mode is driven by a `dark` class on <html> (see ThemeScript). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Design tokens ─────────────────────────────────────────────────────── */
+:root {
+  --bg: #f8f5ee;
+  --surface: #fffdf8;
+  --sunken: #efeadd;
+  --ink: #171c2e;
+  --muted: #565b6e;
+  --line: rgb(23 28 46 / 0.14);
+  --accent: #7a5c14;
+  --accent-soft: rgb(122 92 20 / 0.1);
+
+  /* The feature panel stays navy in both themes. */
+  --navy: #141a30;
+  --navy-raised: #1c2442;
+  --cream: #f6f1e6;
+  --cream-muted: #aab1c9;
+  --gold: #e3c768;
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0f1426;
+  --surface: #161c34;
+  --sunken: #0b0f1e;
+  --ink: #f4efe4;
+  --muted: #a3aac2;
+  --line: rgb(244 239 228 / 0.14);
+  --accent: #e3c768;
+  --accent-soft: rgb(227 199 104 / 0.12);
+  --navy: #1a2140;
+  --navy-raised: #232c52;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-navy: var(--navy);
+  --color-navy-raised: var(--navy-raised);
+  --color-cream: var(--cream);
+  --color-cream-muted: var(--cream-muted);
+  --color-gold: var(--gold);
+
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background: var(--gold);
+  color: #141a30;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ── Shared pieces ─────────────────────────────────────────────────────── */
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    border: 1px solid transparent;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, opacity 0.2s;
+  }
+  .btn-solid {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .btn-solid:hover {
+    opacity: 0.86;
+  }
+  .btn-outline {
+    border-color: var(--line);
+    color: var(--ink);
+  }
+  .btn-outline:hover {
+    border-color: var(--ink);
+  }
+  .btn-gold {
+    background: var(--gold);
+    color: #141a30;
+  }
+  .btn-gold:hover {
+    background: #eed583;
+  }
+  .btn-on-navy {
+    border-color: rgb(246 241 230 / 0.28);
+    color: var(--cream);
+  }
+  .btn-on-navy:hover {
+    border-color: var(--cream);
+  }
+
+  .link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .link:hover {
+    color: var(--accent);
+  }
+}

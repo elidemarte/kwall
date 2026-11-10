@@ -1,0 +1,102 @@
+/**
+ * Checks on the content files in data/. These catch the mistakes that are easy
+ * to make when adding an op-ed or an event by hand: a mistyped date, a broken
+ * or duplicated link, a reference to a book that doesn't exist.
+ */
+import { describe, expect, it } from "vitest";
+import { books, getBook } from "@/data/books";
+import { CONTENT_AS_OF, events } from "@/data/events";
+import { filters, media } from "@/data/media";
+import { site } from "@/data/site";
+
+const isHttpsUrl = (value: string) => {
+  try {
+    return new URL(value).protocol === "https:";
+  } catch {
+    return false;
+  }
+};
+
+/** True only for real calendar days: rejects 2026-02-30 as well as bad formats. */
+const isRealDay = (iso: string) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return false;
+  const d = new Date(`${iso}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === iso;
+};
+
+describe("books", () => {
+  it("have unique slugs", () => {
+    const slugs = books.map((b) => b.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it("include the featured book named in site.ts", () => {
+    expect(getBook(site.featuredBook)).toBeDefined();
+  });
+
+  it.each(books)("$title has copy and valid links", (book) => {
+    expect(book.summary.length).toBeGreaterThan(0);
+    expect(book.description.length).toBeGreaterThan(0);
+    expect(book.buy.length).toBeGreaterThan(0);
+    for (const link of book.buy) expect(isHttpsUrl(link.href), link.href).toBe(true);
+    if (book.excerpt) expect(isHttpsUrl(book.excerpt.href), book.excerpt.href).toBe(true);
+    if (book.cover) expect(book.cover.startsWith("/"), "cover must be a path under /public").toBe(true);
+  });
+});
+
+describe("media", () => {
+  it.each(media)("$title ($outlet)", (item) => {
+    expect(item.title.trim()).not.toBe("");
+    expect(item.outlet.trim()).not.toBe("");
+    expect(item.date, "date must be YYYY-MM").toMatch(/^\d{4}-(0[1-9]|1[0-2])$/);
+    expect(isHttpsUrl(item.url), item.url).toBe(true);
+    expect(item.url, "strip tracking parameters").not.toMatch(/[?&]utm_/);
+    if (item.book) expect(getBook(item.book), `unknown book "${item.book}"`).toBeDefined();
+  });
+
+  it("has no duplicate links", () => {
+    const seen = new Set<string>();
+    const dupes = media.map((m) => m.url).filter((u) => (seen.has(u) ? true : (seen.add(u), false)));
+    expect(dupes).toEqual([]);
+  });
+
+  it("every item appears under at least one category besides All", () => {
+    const categories = filters.filter((f) => f.id !== "all");
+    const orphans = media.filter((m) => !categories.some((f) => f.test(m))).map((m) => m.title);
+    expect(orphans).toEqual([]);
+  });
+
+  it("gives the press kit something to show", () => {
+    expect(media.some((m) => m.selected)).toBe(true);
+  });
+});
+
+describe("events", () => {
+  it.each(events)("$host on $date", (event) => {
+    expect(isRealDay(event.date), `bad date ${event.date}`).toBe(true);
+    expect(event.host.trim()).not.toBe("");
+    expect(event.kind.trim()).not.toBe("");
+    if (event.endDate) {
+      expect(isRealDay(event.endDate), `bad endDate ${event.endDate}`).toBe(true);
+      expect(event.endDate >= event.date, "endDate is before date").toBe(true);
+    }
+    if (event.link) expect(isHttpsUrl(event.link.href), event.link.href).toBe(true);
+  });
+
+  it("has no event listed twice", () => {
+    const keys = events.map((e) => `${e.date} ${e.host}`);
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+
+  it("CONTENT_AS_OF is a real date", () => {
+    expect(isRealDay(CONTENT_AS_OF)).toBe(true);
+  });
+});
+
+describe("site settings", () => {
+  it("has a valid URL, email, and X link", () => {
+    expect(isHttpsUrl(site.url)).toBe(true);
+    expect(site.email).toMatch(/^[^@\s]+@[^@\s]+\.[^@\s]+$/);
+    expect(isHttpsUrl(site.x.url)).toBe(true);
+  });
+});
