@@ -20,21 +20,32 @@
   --cream: #f6f1e6;
   --cream-muted: #aab1c9;
   --gold: #e3c768;
+  --gold-hover: #eed583;
+  /* Text that sits on a gold fill. */
+  --on-gold: #141a30;
 
   color-scheme: light;
 }
 
+/* Dark is warm charcoal with a clay accent: no navy or gold, which read too
+   close to powerandgreed.com. The navy/gold token names are kept so
+   components need no changes. */
 .dark {
-  --bg: #0f1426;
-  --surface: #161c34;
-  --sunken: #0b0f1e;
-  --ink: #f4efe4;
-  --muted: #a3aac2;
-  --line: rgb(244 239 228 / 0.14);
-  --accent: #e3c768;
-  --accent-soft: rgb(227 199 104 / 0.12);
-  --navy: #1a2140;
-  --navy-raised: #232c52;
+  --bg: #161412;
+  --surface: #1f1c19;
+  --sunken: #100e0d;
+  --ink: #f2ede6;
+  --muted: #aaa39a;
+  --line: rgb(242 237 230 / 0.14);
+  --accent: #e08a6a;
+  --accent-soft: rgb(224 138 106 / 0.12);
+  --navy: #24201c;
+  --navy-raised: #2d2823;
+  --cream: #f2ede6;
+  --cream-muted: #b5aca2;
+  --gold: #e08a6a;
+  --gold-hover: #e9a088;
+  --on-gold: #1a1310;
 
   color-scheme: dark;
 }
@@ -73,7 +84,7 @@ body {
 
 ::selection {
   background: var(--gold);
-  color: #141a30;
+  color: var(--on-gold);
 }
 
 :focus-visible {
@@ -144,10 +155,10 @@ body {
   }
   .btn-gold {
     background: var(--gold);
-    color: #141a30;
+    color: var(--on-gold);
   }
   .btn-gold:hover {
-    background: #eed583;
+    background: var(--gold-hover);
   }
   .btn-on-navy {
     border-color: rgb(246 241 230 / 0.28);

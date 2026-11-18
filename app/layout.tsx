@@ -37,17 +37,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8f5ee" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1426" },
-  ],
+  themeColor: "#f8f5ee",
 };
 
 /**
- * Runs before first paint so the saved (or system) theme is applied without a flash.
+ * Runs before first paint so a saved dark choice is applied without a flash.
+ * Light is the default; the system preference is deliberately ignored.
  * Kept inline and dependency-free on purpose.
  */
-const themeScript = `(function(){try{var s=localStorage.getItem("theme");var d=s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d)}catch(e){}})()`;
+const themeScript = `(function(){try{document.documentElement.classList.toggle("dark",localStorage.getItem("theme")==="dark")}catch(e){}})()`;
 
 const personJsonLd = {
   "@context": "https://schema.org",

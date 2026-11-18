@@ -31,5 +31,4 @@ export const nav = [
   { label: "Public Voice", href: "/#voice" },
   { label: "Events", href: "/#events" },
   { label: "About", href: "/#about" },
-  { label: "Press Kit", href: "/press" },
 ] as const;
