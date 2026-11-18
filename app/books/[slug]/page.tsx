@@ -58,14 +58,6 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
                 ))}
               </div>
 
-              <ul className="mt-7 flex flex-wrap gap-2">
-                {book.themes.map((t) => (
-                  <li key={t} className="border border-line px-2.5 py-1 text-xs text-muted">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-
               <div id="order" className="mt-10 border-t border-line pt-8">
                 <h2 className="eyebrow">Order the book</h2>
                 <div className="mt-4">

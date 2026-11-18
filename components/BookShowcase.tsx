@@ -151,14 +151,6 @@ function BookPanel({ book }: { book: Book }) {
 
         <p className="mt-5 max-w-prose leading-relaxed">{book.summary}</p>
 
-        <ul className="mt-5 flex flex-wrap gap-2">
-          {book.themes.map((t) => (
-            <li key={t} className="border border-line px-2.5 py-1 text-xs text-muted">
-              {t}
-            </li>
-          ))}
-        </ul>
-
         <div className="mt-7">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
             Order from

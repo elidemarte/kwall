@@ -73,13 +73,7 @@ export function About() {
               <Bullets items={courses.map((c) => `“${c}”`)} />
             </Fact>
             <Fact title="Areas of Expertise">
-              <ul className="flex flex-wrap gap-2">
-                {expertise.map((e) => (
-                  <li key={e} className="border border-line bg-surface px-2.5 py-1 text-xs">
-                    {e}
-                  </li>
-                ))}
-              </ul>
+              <Bullets items={expertise} />
             </Fact>
           </div>
         </div>

@@ -14,7 +14,6 @@ export type Book = {
   summary: string;
   /** Longer copy for the book's own page. */
   description: string[];
-  themes: string[];
   /** Path under /public, e.g. "/covers/polarized.jpg". Typographic cover renders when absent. */
   cover?: string;
   /** Colors for the typographic placeholder cover. */
@@ -56,7 +55,6 @@ export const books: Book[] = [
       "American Jews are divided: over religious practice, over politics, and over what they owe to one another. In her fourth monograph, Roberta Rosenthal Kwall examines how those divisions took hold and why they have deepened.",
       "Drawing on her scholarship in Jewish law and culture and on years of writing about the American Jewish community, Kwall goes beyond diagnosis to ask what can be done, and what a shared future might require.",
     ],
-    themes: ["American Jewish life", "Religious practice", "Community and unity"],
     tone: { bg: "#efe6d0", fg: "#161c33", rule: "#9a2f2a" },
     buy: retailers("9798881842505"),
     excerpt: {
@@ -77,7 +75,6 @@ export const books: Book[] = [
       "Remix Judaism offers a way of thinking about Jewish practice for people who do not see themselves as bound by Jewish law in the traditional sense, yet want a real connection to tradition.",
       "Kwall argues that selecting, personalizing, and consistently practicing rituals, from Shabbat and holidays to food, lifecycle moments, and mourning, is how tradition is preserved and transmitted across generations in a diverse world.",
     ],
-    themes: ["Ritual and practice", "Transmission of tradition", "Non-Orthodox Judaism"],
     tone: { bg: "#6f2a2a", fg: "#f6efe2", rule: "#e3c768" },
     buy: retailers("Remix Judaism Roberta Rosenthal Kwall"),
     excerpt: {
@@ -98,7 +95,6 @@ export const books: Book[] = [
       "Many Jews describe themselves as “cultural” rather than religious. The Myth of the Cultural Jew challenges the idea that the two can be separated.",
       "Applying cultural analysis to the Jewish legal tradition, Kwall shows that Jewish law is a product of human culture, and that Jewish culture is saturated with law. The book traces that relationship from antiquity to the debates dividing the Jewish movements today.",
     ],
-    themes: ["Jewish law", "Cultural analysis", "Jewish identity"],
     tone: { bg: "#1f433d", fg: "#f6efe2", rule: "#e3c768" },
     buy: retailers("The Myth of the Cultural Jew Kwall"),
   },
@@ -115,7 +111,6 @@ export const books: Book[] = [
       "American copyright law protects the economic value of creative work far better than it protects the author’s personal bond with it. The Soul of Creativity makes the case for changing that.",
       "Drawing on law, creativity theory, and religious and philosophical accounts of inspiration, Kwall argues that authorship has an intrinsic dimension the law should recognize, and proposes a moral rights framework for attribution and integrity suited to the United States.",
     ],
-    themes: ["Moral rights", "Authorship", "Creativity theory", "Copyright"],
     tone: { bg: "#39304f", fg: "#f6efe2", rule: "#e3c768" },
     buy: retailers("The Soul of Creativity Kwall"),
   },
@@ -133,7 +128,6 @@ export const books: Book[] = [
     description: [
       "The Oxford Handbook of Jewish Law brings together leading scholars to survey the field. Kwall served as co-editor with Zev Eleff and Chaim Saiman, and is also a contributor.",
     ],
-    themes: ["Jewish law", "Reference"],
     tone: { bg: "#0f2747", fg: "#f6efe2", rule: "#e3c768" },
     buy: retailers("The Oxford Handbook of Jewish Law Eleff Kwall Saiman"),
   },
