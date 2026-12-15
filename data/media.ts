@@ -74,7 +74,7 @@ export const media: MediaItem[] = [
   interview("This Law Professor Wants to Build a US Jewish Consensus in an Age of Deep Polarization", "Jewish Telegraphic Agency · The Times of Israel", "2026-11", "https://www.timesofisrael.com/this-law-professor-wants-to-build-a-us-jewish-consensus-in-an-age-of-deep-polarization/", { ...P, by: "With Andrew Silow-Carroll" }),
   interview("Professor Roberta Kwall Addressing American Jewish Polarization", "Yeshiva University", "2026-10", "https://www.yu.edu/news/straus/professor-roberta-kwall-addressing-american-jewish-polarization", P),
   interview("Polarized: Why American Jews Are Divided", "Judith Magazine", "2026-09", "https://judithmagazine.substack.com/p/polarized-why-american-jews-are-divided", { ...P, by: "With Howard Lovy" }),
-  excerpt("Extract: Polarized: Why American Jews are Divided and What to do About It", "Fathom Journal", "2026-09", "https://fathomjournal.org/extract-polarized-why-american-jews-are-divided-and-what-to-do-about/", { ...P }),
+  excerpt("Excerpt: Polarized: Why American Jews are Divided and What to do About It", "Fathom Journal", "2026-09", "https://fathomjournal.org/extract-polarized-why-american-jews-are-divided-and-what-to-do-about/", { ...P }),
 
   // ── Op-eds and other writings ──────────────────────────────────────────
   oped("Jews Need to Get Personal with God", WSJ, "2026-09", "https://www.wsj.com/opinion/jews-need-to-get-personal-with-god-05635486", { featured: true }),
