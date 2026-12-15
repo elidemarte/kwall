@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { nav, site } from "@/data/site";
+import { SocialLinks } from "./SocialLinks";
 
 export function Footer() {
   return (
@@ -8,6 +9,7 @@ export function Footer() {
         <div>
           <p className="font-serif text-2xl">{site.name}</p>
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">{site.role}</p>
+          <SocialLinks className="mt-5 -ml-2" />
         </div>
 
         <nav aria-label="Footer">
@@ -29,11 +31,6 @@ export function Footer() {
             <li>
               <a href={`mailto:${site.email}`} className="link">
                 {site.email}
-              </a>
-            </li>
-            <li>
-              <a href={site.x.url} target="_blank" rel="noopener noreferrer" className="link">
-                X: {site.x.handle}
               </a>
             </li>
             <li>

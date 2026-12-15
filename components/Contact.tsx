@@ -1,6 +1,7 @@
-import { AtSign, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import { site } from "@/data/site";
 import { ContactForm } from "./ContactForm";
+import { SocialLinks } from "./SocialLinks";
 import { SectionHeading } from "./SectionHeading";
 
 export function Contact() {
@@ -9,8 +10,9 @@ export function Contact() {
       <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
         <div>
           <SectionHeading id="contact-title" eyebrow="Contact & Booking" title="Invite Prof. Kwall to speak">
-            She speaks to congregations, community organizations, universities, and conferences, in
-            person and online. Share a few details and she will be in touch.
+            Available for Synagogue Scholar-in-Residence lectures; classes for synagogues and Jewish
+            organizations; interfaith programs; and Continuing Legal Education lectures, in person
+            and online. Share a few details and she will be in touch.
           </SectionHeading>
 
           <ul className="mt-10 space-y-5">
@@ -23,14 +25,9 @@ export function Contact() {
                 </a>
               </div>
             </li>
-            <li className="flex items-start gap-4">
-              <AtSign aria-hidden className="mt-1 size-5 text-accent" />
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">X</p>
-                <a href={site.x.url} target="_blank" rel="noopener noreferrer" className="link font-serif text-xl">
-                  {site.x.handle}
-                </a>
-              </div>
+            <li>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Follow</p>
+              <SocialLinks variant="list" className="mt-3" />
             </li>
           </ul>
         </div>

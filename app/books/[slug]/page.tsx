@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Award } from "lucide-react";
 import { BookCover } from "@/components/BookCover";
 import { BuyLinks } from "@/components/BuyLinks";
+import { CoverageList } from "@/components/CoverageList";
 import { MediaCard } from "@/components/MediaCard";
 import { books, fullTitle, getBook } from "@/data/books";
-import { mediaSorted } from "@/data/media";
+import { coverageFor } from "@/data/media";
 
 export function generateStaticParams() {
   return books.map((b) => ({ slug: b.slug }));
@@ -26,14 +27,17 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
   const book = getBook((await params).slug);
   if (!book) notFound();
 
-  const coverage = mediaSorted.filter((m) => m.book === book.slug);
+  const coverage = coverageFor(book.slug);
   const others = books.filter((b) => b.slug !== book.slug);
 
   return (
     <>
       <section className="border-b border-line">
         <div className="wrap py-12 lg:py-20">
-          <Link href="/#books" className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-ink">
+          <Link
+            href="/#books"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-ink"
+          >
             <ArrowLeft aria-hidden className="size-4" /> The Bookshelf
           </Link>
 
@@ -42,10 +46,14 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
 
             <div>
               {book.badge && <p className="eyebrow">{book.badge}</p>}
-              <h1 className="mt-3 font-serif text-5xl leading-[1.05] tracking-tight sm:text-6xl">
-                {book.title}
-              </h1>
+              <h1 className="mt-3 font-serif text-5xl leading-[1.05] tracking-tight sm:text-6xl">{book.title}</h1>
               <p className="mt-4 font-serif text-2xl italic leading-snug text-muted">{book.subtitle}</p>
+              {book.honor && (
+                <p className="mt-5 inline-flex items-start gap-2 border border-accent/40 bg-accent-soft px-3 py-2 text-sm font-semibold text-accent">
+                  <Award aria-hidden className="mt-0.5 size-4 shrink-0" />
+                  {book.honor}
+                </p>
+              )}
               <p className="mt-6 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                 {book.publisher} · {book.year}
                 {book.credit && ` · ${book.credit}`}
@@ -80,20 +88,54 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
         </div>
       </section>
 
-      {coverage.length > 0 && (
-        <section id="coverage" aria-labelledby="coverage-title" className="border-b border-line bg-sunken py-16 lg:py-20">
+      {coverage.count > 0 && (
+        <section
+          id="coverage"
+          aria-labelledby="coverage-title"
+          className="border-b border-line bg-sunken py-16 lg:py-20"
+        >
           <div className="wrap">
-            <p className="eyebrow">Reviews, Interviews &amp; Podcasts</p>
+            <p className="eyebrow">{coverage.summary}</p>
             <h2 id="coverage-title" className="mt-3 font-serif text-4xl tracking-tight">
               In conversation about {book.title}
             </h2>
-            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {coverage.map((item) => (
-                <li key={item.url}>
-                  <MediaCard item={item} />
-                </li>
-              ))}
-            </ul>
+            {/* List is the default; the original cards stay for comparison, picked in
+                the palette switcher (data-coverage on <html>, see globals.css). */}
+            <div className="coverage-list mt-10">
+              <CoverageList groups={coverage.groups} grouped={coverage.grouped} items={coverage.items} />
+            </div>
+            <div className="coverage-cards">
+              {!coverage.grouped ? (
+                <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {coverage.items.map((item) => (
+                    <li key={item.url}>
+                      <MediaCard item={item} />
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="mt-10 space-y-12">
+                  {coverage.groups.map((group) => (
+                    <section key={group.title} aria-labelledby={`coverage-${group.noun}`}>
+                      <h3
+                        id={`coverage-${group.noun}`}
+                        className="flex items-baseline gap-3 border-b border-line pb-3 text-sm font-semibold uppercase tracking-[0.12em]"
+                      >
+                        {group.title}
+                        <span className="font-normal tabular-nums text-muted">{group.items.length}</span>
+                      </h3>
+                      <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        {group.items.map((item) => (
+                          <li key={item.url}>
+                            <MediaCard item={item} />
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </section>
       )}
@@ -107,10 +149,11 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
             {others.map((b) => (
               <li key={b.slug}>
                 <Link href={`/books/${b.slug}`} className="group block">
-                  <BookCover book={b} className="transition-transform group-hover:-translate-y-1" />
-                  <span className="mt-4 block font-serif text-xl leading-tight group-hover:underline">
-                    {b.title}
-                  </span>
+                  {/* Jackets differ in shape; seat them on a common baseline (5:8 fits the tallest) so titles line up. */}
+                  <div className="flex aspect-[5/8] items-end">
+                    <BookCover book={b} className="transition-transform group-hover:-translate-y-1" />
+                  </div>
+                  <span className="mt-4 block font-serif text-xl leading-tight group-hover:underline">{b.title}</span>
                   <span className="mt-1 block text-xs uppercase tracking-[0.12em] text-muted">
                     {b.publisher} · {b.year}
                   </span>

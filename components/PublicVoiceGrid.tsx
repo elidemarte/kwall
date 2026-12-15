@@ -4,27 +4,40 @@ import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { filters, mediaSorted, type FilterId } from "@/data/media";
 import { cn } from "@/lib/cn";
+import { CoverageRows } from "./CoverageList";
 import { MediaCard } from "./MediaCard";
 import { SectionHeading } from "./SectionHeading";
 
-const PAGE = 9;
+/**
+ * Cards shown before "Show all" on the All view. The featured card spans two
+ * columns, so 8 cards fill three rows of the three-column grid exactly.
+ * Category views are short enough to show in full.
+ */
+const PREVIEW = 8;
 
-/** Filterable grid of op-eds, podcasts, reviews, and interviews, newest first. */
+/**
+ * Filterable op-eds, podcasts, reviews, and interviews, newest first. Shown as cards
+ * or as a plain list, following the List / Cards switch in the palette switcher
+ * (`data-coverage` on <html>, the same setting as the book pages).
+ */
 export function PublicVoiceGrid() {
   const [filter, setFilter] = useState<FilterId>("all");
-  const [visible, setVisible] = useState(PAGE);
+  const [expanded, setExpanded] = useState(false);
 
   const items = useMemo(() => {
     const active = filters.find((f) => f.id === filter)!;
-    return mediaSorted.filter(active.test);
+    const list = mediaSorted.filter(active.test);
+    // The featured piece leads whichever view it appears in.
+    return [...list.filter((m) => m.featured), ...list.filter((m) => !m.featured)];
   }, [filter]);
 
-  const shown = items.slice(0, visible);
+  const collapsed = filter === "all" && !expanded && items.length > PREVIEW + 2;
+  const shown = collapsed ? items.slice(0, PREVIEW) : items;
   const remaining = items.length - shown.length;
 
   const choose = (id: FilterId) => {
     setFilter(id);
-    setVisible(PAGE);
+    setExpanded(false);
   };
 
   return (
@@ -32,7 +45,7 @@ export function PublicVoiceGrid() {
       <div className="wrap">
         <SectionHeading id="voice-title" eyebrow="Public Voice" title="Writing, commentary, and conversation">
           Opinion pieces, podcast appearances, and coverage of the books, from The Wall Street
-          Journal and The Free Press to the major Jewish media.
+          Journal and Commentary to the major Jewish media.
         </SectionHeading>
 
         <div role="group" aria-label="Filter by category" className="mt-10 flex flex-wrap gap-2">
@@ -67,23 +80,26 @@ export function PublicVoiceGrid() {
           Showing {shown.length} of {items.length} items
         </p>
 
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <CoverageRows items={shown} className="coverage-list mt-8 border-y border-line" />
+
+        <ul className="coverage-cards mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((item, i) => (
             <motion.li
               key={`${filter}-${item.url}`}
-              initial={i < PAGE && visible === PAGE && filter === "all" ? false : { opacity: 0, y: 10 }}
+              className={cn(item.featured && "sm:col-span-2")}
+              initial={i < PREVIEW && filter === "all" ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25, delay: Math.min(i % PAGE, 8) * 0.03 }}
+              transition={{ duration: 0.25, delay: Math.min(i % PREVIEW, 8) * 0.03 }}
             >
-              <MediaCard item={item} />
+              <MediaCard item={item} featured={item.featured} />
             </motion.li>
           ))}
         </ul>
 
         {remaining > 0 && (
           <div className="mt-10 flex justify-center">
-            <button type="button" onClick={() => setVisible((v) => v + PAGE)} className="btn btn-outline bg-surface">
-              Show more <span className="font-normal text-muted">({remaining} remaining)</span>
+            <button type="button" onClick={() => setExpanded(true)} className="btn btn-outline bg-surface">
+              Show all {items.length} <span className="font-normal text-muted">({remaining} more)</span>
             </button>
           </div>
         )}

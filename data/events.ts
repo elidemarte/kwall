@@ -19,18 +19,14 @@ export type TourEvent = {
  * This date is only what the server-rendered HTML assumes before the page
  * hydrates in the browser; bump it whenever you edit this file.
  */
-export const CONTENT_AS_OF = "2026-11-10";
+export const CONTENT_AS_OF = "2026-12-14";
 
-/** Source: "Event list for Roberta Kwall" (Polarized tour). Add new events anywhere; they are sorted on display. */
+/**
+ * Source: "Event list for Roberta Kwall" (Polarized tour). Add new events anywhere; they are sorted on display.
+ * Spring 2027 in-person dates are summarised in `springTour` instead of listed, at her request;
+ * only the virtual spring events appear individually.
+ */
 export const events: TourEvent[] = [
-  {
-    date: "2026-09-23",
-    host: "Wisdom Without Walls",
-    kind: "Online event",
-    virtual: true,
-    time: "7:00–8:30 pm ET",
-    link: { label: "Event page", href: "https://wisdomwithoutwalls.org/roberta-kwall/" },
-  },
   {
     date: "2026-09-24",
     host: "Academic Engagement Network",
@@ -97,12 +93,6 @@ export const events: TourEvent[] = [
   },
   { date: "2026-11-22", host: "Congregation B’nai Tikvah", kind: "Book talk" },
   {
-    date: "2027-01-03",
-    host: "Temple Sinai",
-    kind: "Book talk",
-    location: "Sarasota, FL",
-  },
-  {
     date: "2027-01-19",
     host: "Mothers Against College Antisemitism",
     kind: "Webinar, featured speaker",
@@ -116,40 +106,30 @@ export const events: TourEvent[] = [
     virtual: true,
   },
   {
-    date: "2027-02-16",
-    host: "JCC Community Days",
-    kind: "Book talk",
-    location: "Chicago, IL",
-    virtual: true,
-  },
-  {
-    date: "2027-02-21",
-    host: "Anshe Emet Synagogue",
-    kind: "Book talk",
-    location: "Chicago, IL",
-  },
-  {
     date: "2027-03-04",
     host: "JCC Contra Costa",
     kind: "Jewish Book Council book talk",
     location: "Lafayette, CA",
-  },
-  {
-    date: "2027-04-01",
-    host: "Stroum JCC",
-    kind: "Jewish Book Council book talk",
-    location: "Mercer Island, WA",
-  },
-  {
-    date: "2027-04-11",
-    host: "Congregation Beth Shalom and StandWithUs",
-    kind: "Book event",
-    location: "Pittsburgh, PA",
-  },
-  {
-    date: "2027-05-06",
-    host: "JCC of Greater Columbus",
-    kind: "Gaynor Lecture",
-    location: "Columbus, OH",
+    virtual: true,
   },
 ];
+
+/**
+ * Source: "WEBSITE CONTENT" (December 2026). Shown above the upcoming list
+ * until `until` passes. Cities are in the order she gave them.
+ */
+export const springTour = {
+  title: "Spring 2027 Book Tour",
+  until: "2027-06-30",
+  cities: [
+    "Chicago",
+    "Columbus",
+    "Detroit",
+    "New York",
+    "Omaha",
+    "Pittsburgh",
+    "Stamford, Connecticut",
+    "Sarasota",
+    "Seattle (Jewish Book Council)",
+  ],
+};

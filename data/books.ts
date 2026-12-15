@@ -7,6 +7,8 @@ export type Book = {
   kind: "monograph" | "edited";
   /** Short label shown on the shelf, e.g. "Latest Monograph". */
   badge?: string;
+  /** A prize or distinction, shown prominently wherever the book is featured. */
+  honor?: string;
   /** For edited volumes: how she is credited. */
   credit?: string;
   isbn?: string;
@@ -14,8 +16,12 @@ export type Book = {
   summary: string;
   /** Longer copy for the book's own page. */
   description: string[];
-  /** Path under /public, e.g. "/covers/polarized.jpg". Typographic cover renders when absent. */
-  cover?: string;
+  /**
+   * The publisher's jacket, under /public/covers. Width and height are the
+   * image's pixel size; the frame takes the jacket's own shape so nothing is cropped.
+   * A typographic stand-in renders when absent.
+   */
+  cover?: { src: string; width: number; height: number };
   /** Colors for the typographic placeholder cover. */
   tone: { bg: string; fg: string; rule: string };
   buy: { label: string; href: string }[];
@@ -48,15 +54,20 @@ export const books: Book[] = [
     year: 2026,
     kind: "monograph",
     badge: "Latest Monograph",
-    isbn: "9798881842505", // from the Publishers Weekly listing URL; confirm
+    honor: "Shortlisted for the 2026 Jonathan Sacks Book Prize",
+    isbn: "9798881842505", // matches the Bloomsbury product page
     summary:
       "A diagnosis of the rifts running through American Jewish life, and a case for how a divided community can find its way back to one another.",
     description: [
       "American Jews are divided: over religious practice, over politics, and over what they owe to one another. In her fourth monograph, Roberta Rosenthal Kwall examines how those divisions took hold and why they have deepened.",
       "Drawing on her scholarship in Jewish law and culture and on years of writing about the American Jewish community, Kwall goes beyond diagnosis to ask what can be done, and what a shared future might require.",
     ],
+    cover: { src: "/covers/polarized.jpg", width: 1200, height: 1918 },
     tone: { bg: "#efe6d0", fg: "#161c33", rule: "#9a2f2a" },
-    buy: retailers("9798881842505"),
+    buy: [
+      { label: "Bloomsbury", href: "https://www.bloomsbury.com/us/polarized-9798881842505/" },
+      ...retailers("9798881842505"),
+    ],
     excerpt: {
       label: "Read the excerpt in Fathom Journal",
       href: "https://fathomjournal.org/extract-polarized-why-american-jews-are-divided-and-what-to-do-about/",
@@ -75,12 +86,13 @@ export const books: Book[] = [
       "Remix Judaism offers a way of thinking about Jewish practice for people who do not see themselves as bound by Jewish law in the traditional sense, yet want a real connection to tradition.",
       "Kwall argues that selecting, personalizing, and consistently practicing rituals, from Shabbat and holidays to food, lifecycle moments, and mourning, is how tradition is preserved and transmitted across generations in a diverse world.",
     ],
+    cover: { src: "/covers/remix-judaism.jpg", width: 1200, height: 1800 },
     tone: { bg: "#6f2a2a", fg: "#f6efe2", rule: "#e3c768" },
-    buy: retailers("Remix Judaism Roberta Rosenthal Kwall"),
-    excerpt: {
-      label: "Read an excerpt at eJewishPhilanthropy",
-      href: "https://ejewishphilanthropy.com/creating-space-for-tikkun-olam-as-part-of-remix-judaism/",
-    },
+    // Rowman & Littlefield is now part of Bloomsbury, which sells this (2020) edition directly.
+    buy: [
+      { label: "Bloomsbury", href: "https://www.bloomsbury.com/us/remix-judaism-9781538129555/" },
+      ...retailers("Remix Judaism Roberta Rosenthal Kwall"),
+    ],
   },
   {
     slug: "myth-of-the-cultural-jew",
@@ -95,6 +107,7 @@ export const books: Book[] = [
       "Many Jews describe themselves as “cultural” rather than religious. The Myth of the Cultural Jew challenges the idea that the two can be separated.",
       "Applying cultural analysis to the Jewish legal tradition, Kwall shows that Jewish law is a product of human culture, and that Jewish culture is saturated with law. The book traces that relationship from antiquity to the debates dividing the Jewish movements today.",
     ],
+    cover: { src: "/covers/myth-of-the-cultural-jew.jpg", width: 907, height: 1360 },
     tone: { bg: "#1f433d", fg: "#f6efe2", rule: "#e3c768" },
     buy: retailers("The Myth of the Cultural Jew Kwall"),
   },
@@ -111,6 +124,7 @@ export const books: Book[] = [
       "American copyright law protects the economic value of creative work far better than it protects the author’s personal bond with it. The Soul of Creativity makes the case for changing that.",
       "Drawing on law, creativity theory, and religious and philosophical accounts of inspiration, Kwall argues that authorship has an intrinsic dimension the law should recognize, and proposes a moral rights framework for attribution and integrity suited to the United States.",
     ],
+    cover: { src: "/covers/soul-of-creativity.jpg", width: 800, height: 1200 },
     tone: { bg: "#39304f", fg: "#f6efe2", rule: "#e3c768" },
     buy: retailers("The Soul of Creativity Kwall"),
   },
@@ -128,6 +142,7 @@ export const books: Book[] = [
     description: [
       "The Oxford Handbook of Jewish Law brings together leading scholars to survey the field. Kwall served as co-editor with Zev Eleff and Chaim Saiman, and is also a contributor.",
     ],
+    cover: { src: "/covers/oxford-handbook-of-jewish-law.jpg", width: 1168, height: 1700 },
     tone: { bg: "#0f2747", fg: "#f6efe2", rule: "#e3c768" },
     buy: retailers("The Oxford Handbook of Jewish Law Eleff Kwall Saiman"),
   },

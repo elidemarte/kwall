@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { nav, site } from "@/data/site";
+import { SocialLinks } from "./SocialLinks";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Navigation() {
@@ -29,7 +30,7 @@ export function Navigation() {
           {site.name}
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex xl:gap-7">
           {nav.map((item) => (
             <Link
               key={item.href}
@@ -42,6 +43,7 @@ export function Navigation() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <SocialLinks className="mr-1 hidden border-r border-line pr-3 md:flex" />
           <Link href="/#contact" className="btn btn-solid hidden min-h-10 px-4 py-2 sm:inline-flex">
             Invite to Speak
           </Link>
@@ -83,6 +85,9 @@ export function Navigation() {
                 </li>
               ))}
             </ul>
+            <div className="wrap border-t border-line py-3">
+              <SocialLinks className="-ml-2" />
+            </div>
           </motion.nav>
         )}
       </AnimatePresence>

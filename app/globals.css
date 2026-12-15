@@ -4,6 +4,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ── Design tokens ─────────────────────────────────────────────────────── */
+/* Fallback values only. The default palette (Harbor Blue) and every other one
+   are defined in data/palettes.ts and injected by app/layout.tsx. */
 :root {
   --bg: #f8f5ee;
   --surface: #fffdf8;
@@ -67,6 +69,18 @@
 
   --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+/* Coverage layout (Public Voice and book pages), chosen in the palette switcher. Cards is the default. */
+:root[data-coverage="list"] .coverage-cards,
+:root:not([data-coverage="list"]) .coverage-list {
+  display: none;
+}
+
+/* Speaking & Teaching layout, chosen in the palette switcher. Band is the default. */
+:root[data-speaking="photo"] .speaking-band,
+:root:not([data-speaking="photo"]) .speaking-photo {
+  display: none;
 }
 
 /* ── Base ──────────────────────────────────────────────────────────────── */
@@ -161,7 +175,7 @@ body {
     background: var(--gold-hover);
   }
   .btn-on-navy {
-    border-color: rgb(246 241 230 / 0.28);
+    border-color: color-mix(in srgb, var(--cream) 28%, transparent);
     color: var(--cream);
   }
   .btn-on-navy:hover {

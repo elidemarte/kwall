@@ -5,6 +5,8 @@ import { site } from "@/data/site";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { MotionSettings } from "@/components/MotionSettings";
+import { PaletteSwitcher } from "@/components/PaletteSwitcher";
+import { defaultPalette, paletteCss, palettes } from "@/data/palettes";
 
 const newsreader = Newsreader({
   variable: "--font-newsreader",
@@ -22,7 +24,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} · Scholar, Author, Public Voice`,
+    default: `${site.name} · Author, Public Voice, Jewish Educator, and Legal Scholar`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
@@ -37,15 +39,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f8f5ee",
+  themeColor: "#0e141c", // dark Harbor Blue, the default
 };
 
 /**
- * Runs before first paint so a saved dark choice is applied without a flash.
- * Light is the default; the system preference is deliberately ignored.
+ * Runs before first paint so a saved light choice and palette apply without a flash.
+ * Dark is the default (the <html> element is rendered with `dark`); the system
+ * preference is deliberately ignored.
+ * A `?palette=<id>` link picks (and remembers) a palette, for sharing a preview.
  * Kept inline and dependency-free on purpose.
  */
-const themeScript = `(function(){try{document.documentElement.classList.toggle("dark",localStorage.getItem("theme")==="dark")}catch(e){}})()`;
+const themeScript = `(function(){var d=document.documentElement,ids=${JSON.stringify(palettes.map((p) => p.id))};try{d.classList.toggle("dark",localStorage.getItem("theme")!=="light");var q=new URLSearchParams(location.search).get("palette");if(q&&ids.indexOf(q)>-1)localStorage.setItem("palette",q);var p=localStorage.getItem("palette");if(p&&ids.indexOf(p)>-1)d.dataset.palette=p;if(localStorage.getItem("coverage")==="list")d.dataset.coverage="list";if(localStorage.getItem("speaking")==="photo")d.dataset.speaking="photo"}catch(e){}})()`;
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -55,17 +59,22 @@ const personJsonLd = {
   worksFor: { "@type": "CollegeOrUniversity", name: "DePaul University College of Law" },
   email: `mailto:${site.email}`,
   url: site.url,
-  sameAs: [site.x.url],
+  image: site.headshot ? `${site.url}${site.headshot}` : undefined,
+  sameAs: site.socials.map((s) => s.url),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${inter.variable} antialiased`}
+      className={`dark ${newsreader.variable} ${inter.variable} antialiased`}
+      data-palette={defaultPalette}
+      data-coverage="cards"
+      data-speaking="band"
       suppressHydrationWarning
     >
       <head>
+        <style dangerouslySetInnerHTML={{ __html: paletteCss() }} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
@@ -86,6 +95,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <Footer />
+          {site.paletteSwitcher && <PaletteSwitcher />}
         </MotionSettings>
       </body>
     </html>

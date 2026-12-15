@@ -3,10 +3,14 @@
  * to make when adding an op-ed or an event by hand: a mistyped date, a broken
  * or duplicated link, a reference to a book that doesn't exist.
  */
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { expertise } from "@/data/bio";
 import { books, getBook } from "@/data/books";
-import { CONTENT_AS_OF, events } from "@/data/events";
+import { CONTENT_AS_OF, events, springTour } from "@/data/events";
 import { filters, media } from "@/data/media";
+import { defaultPalette, palettes, type Tokens } from "@/data/palettes";
 import { site } from "@/data/site";
 
 const isHttpsUrl = (value: string) => {
@@ -40,7 +44,12 @@ describe("books", () => {
     expect(book.buy.length).toBeGreaterThan(0);
     for (const link of book.buy) expect(isHttpsUrl(link.href), link.href).toBe(true);
     if (book.excerpt) expect(isHttpsUrl(book.excerpt.href), book.excerpt.href).toBe(true);
-    if (book.cover) expect(book.cover.startsWith("/"), "cover must be a path under /public").toBe(true);
+    if (book.cover) {
+      expect(book.cover.src.startsWith("/covers/"), "cover must be under /public/covers").toBe(true);
+      expect(existsSync(join(process.cwd(), "public", book.cover.src)), book.cover.src).toBe(true);
+      expect(book.cover.width).toBeGreaterThan(0);
+      expect(book.cover.height).toBeGreaterThan(book.cover.width);
+    }
   });
 });
 
@@ -68,6 +77,15 @@ describe("media", () => {
 
   it("gives the press kit something to show", () => {
     expect(media.some((m) => m.selected)).toBe(true);
+  });
+
+  it("features exactly one item", () => {
+    expect(media.filter((m) => m.featured)).toHaveLength(1);
+  });
+
+  it("has no category filter too thin to be worth a button", () => {
+    const thin = filters.filter((f) => media.filter(f.test).length < 3).map((f) => f.label);
+    expect(thin).toEqual([]);
   });
 });
 
@@ -99,4 +117,68 @@ describe("site settings", () => {
     expect(site.email).toMatch(/^[^@\s]+@[^@\s]+\.[^@\s]+$/);
     expect(isHttpsUrl(site.x.url)).toBe(true);
   });
+
+  it("has https links for every social profile", () => {
+    expect(site.socials.length).toBeGreaterThan(0);
+    for (const s of site.socials) expect(isHttpsUrl(s.url), s.url).toBe(true);
+  });
+
+  it("points at photo files that exist in public/", () => {
+    for (const path of [site.headshot, site.headshotWide]) {
+      if (path) expect(existsSync(join(process.cwd(), "public", path)), path).toBe(true);
+    }
+  });
+
+  it("links each area of expertise only to real books", () => {
+    for (const area of expertise) {
+      for (const slug of area.books) expect(getBook(slug), `${area.title}: ${slug}`).toBeDefined();
+    }
+  });
+
+  it("has a spring tour with cities and a real end date", () => {
+    expect(springTour.cities.length).toBeGreaterThan(0);
+    expect(isRealDay(springTour.until)).toBe(true);
+  });
+});
+
+describe("color palettes", () => {
+  const luminance = (hex: string) => {
+    const n = parseInt(hex.slice(1), 16);
+    const [r, g, b] = [16, 8, 0]
+      .map((s) => ((n >> s) & 255) / 255)
+      .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const contrast = (a: string, b: string) => {
+    const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+  };
+
+  /** Every text colour against every background it is drawn on. */
+  const pairs: [keyof Tokens, keyof Tokens][] = [
+    ["ink", "bg"], ["ink", "surface"], ["ink", "sunken"],
+    ["muted", "bg"], ["muted", "surface"], ["muted", "sunken"],
+    ["accent", "bg"], ["accent", "surface"], ["accent", "sunken"],
+    ["bg", "ink"], // solid buttons
+    ["onPanel", "panel"], ["onPanelMuted", "panel"], ["highlight", "panel"],
+    ["onHighlight", "highlight"], ["onHighlight", "highlightHover"],
+  ];
+
+  it("has unique ids and a valid default", () => {
+    const ids = palettes.map((p) => p.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids).toContain(defaultPalette);
+  });
+
+  it.each(palettes.flatMap((p) => (["light", "dark"] as const).map((mode) => ({ p, mode }))))(
+    "$p.name ($mode) meets WCAG AA contrast",
+    ({ p, mode }) => {
+      const t = p[mode];
+      for (const key of Object.keys(t) as (keyof Tokens)[]) expect(t[key], key).toMatch(/^#[0-9a-f]{6}$/);
+      const failing = pairs
+        .map(([fg, bg]) => ({ pair: `${fg} on ${bg}`, ratio: +contrast(t[fg], t[bg]).toFixed(2) }))
+        .filter((r) => r.ratio < 4.5);
+      expect(failing).toEqual([]);
+    },
+  );
 });

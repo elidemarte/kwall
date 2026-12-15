@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { speakingFormats } from "@/data/bio";
 import { site } from "@/data/site";
 
 /**
@@ -34,6 +35,7 @@ export function ContactForm() {
         `Email: ${data.email}`,
         `Organization: ${data.organization || "—"}`,
         `Proposed date(s): ${data.dates || "—"}`,
+        `Engagement: ${data.engagement}`,
         `Format: ${data.format}`,
         "",
         data.message,
@@ -78,7 +80,17 @@ export function ContactForm() {
           Proposed date(s) <span className="font-normal text-muted">(optional)</span>
           <input name="dates" placeholder="e.g. Spring 2027" className={field} />
         </label>
-        <label className={`${label} sm:col-span-2`}>
+        <label className={label}>
+          Engagement
+          <select name="engagement" defaultValue="Book talk on Polarized" className={field}>
+            <option>Book talk on Polarized</option>
+            {speakingFormats.map((f) => (
+              <option key={f}>{f}</option>
+            ))}
+            <option>Other</option>
+          </select>
+        </label>
+        <label className={label}>
           Format
           <select name="format" defaultValue="In person" className={field}>
             <option>In person</option>

@@ -5,24 +5,24 @@ import { cn } from "@/lib/cn";
 type Props = { book: Book; className?: string; priority?: boolean };
 
 /**
- * Shows the real jacket when `book.cover` is set. Until then it draws a
- * typographic stand-in that scales with its container (sizes are in cqw).
+ * Shows the publisher's jacket at its own proportions when `book.cover` is set.
+ * Otherwise it draws a 2:3 typographic stand-in that scales with its container
+ * (sizes are in cqw).
  */
 export function BookCover({ book, className, priority }: Props) {
   const frame = cn("relative aspect-[2/3] w-full shadow-xl shadow-black/25", className);
 
   if (book.cover) {
     return (
-      <div className={frame}>
-        <Image
-          src={book.cover}
-          alt={`Cover of ${book.title}`}
-          fill
-          sizes="(min-width: 1024px) 18rem, 50vw"
-          className="object-cover"
-          priority={priority}
-        />
-      </div>
+      <Image
+        src={book.cover.src}
+        alt={`Cover of ${book.title}`}
+        width={book.cover.width}
+        height={book.cover.height}
+        sizes="(min-width: 1024px) 18rem, 50vw"
+        className={cn("block h-auto w-full shadow-xl shadow-black/25", className)}
+        priority={priority}
+      />
     );
   }
 

@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, MapPin, Video } from "lucide-react";
-import type { TourEvent } from "@/data/events";
+import { ArrowRight, ArrowUpRight, Mail, MapPin, Video } from "lucide-react";
+import { springTour, type TourEvent } from "@/data/events";
+import { site } from "@/data/site";
 import { cn } from "@/lib/cn";
 import { dayOf, formatDay, monthShort, yearOf } from "@/lib/dates";
 import { pastEvents, upcomingEvents } from "@/lib/events";
@@ -19,6 +20,7 @@ export function EventTimeline() {
 
   const lists = { upcoming: upcomingEvents(today), past: pastEvents(today) };
   const list = lists[view];
+  const showTour = view === "upcoming" && today <= springTour.until;
 
   const tabs: { id: View; label: string }[] = [
     { id: "upcoming", label: "Upcoming Appearances" },
@@ -58,19 +60,27 @@ export function EventTimeline() {
           ))}
         </div>
 
+        {showTour && <TourSummary />}
+        {showTour && list.length > 0 && (
+          <h3 className="mt-12 text-sm font-semibold uppercase tracking-[0.12em]">
+            Virtual events <span className="font-normal tabular-nums text-muted">{list.length}</span>
+          </h3>
+        )}
+
         {list.length === 0 ? (
           <p className="py-14 text-center text-muted">
             {view === "upcoming"
               ? "New dates are being scheduled. To arrange a talk, get in touch below."
               : "No past events yet."}
           </p>
+        ) : view === "past" ? (
+          <PastList events={list} />
         ) : (
           <ol>
             {list.map((event, i) => (
               <EventRow
                 key={`${event.date}-${event.host}`}
                 event={event}
-                past={view === "past"}
                 next={view === "upcoming" && i === 0}
               />
             ))}
@@ -81,13 +91,99 @@ export function EventTimeline() {
   );
 }
 
-function EventRow({ event, past, next }: { event: TourEvent; past: boolean; next: boolean }) {
+/** The spring tour's in-person stops, summarised by city instead of listed date by date. */
+function TourSummary() {
+  return (
+    <div className="mt-8 grid gap-8 border border-line border-t-2 border-t-accent bg-surface p-6 sm:p-9 lg:grid-cols-[1fr_auto] lg:items-end">
+      <div>
+        <p className="eyebrow">In person</p>
+        <h3 className="mt-2 font-serif text-3xl leading-tight tracking-tight">{springTour.title}</h3>
+        <ul className="mt-5 flex flex-wrap gap-2">
+          {springTour.cities.map((city) => (
+            <li key={city} className="inline-flex items-center gap-1.5 border border-line bg-bg px-3 py-1.5 text-sm">
+              <MapPin aria-hidden className="size-3.5 text-accent" />
+              {city}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p className="text-sm text-muted lg:text-right">
+        For details, contact
+        <a href={`mailto:${site.email}`} className="link mt-1 flex items-center gap-1.5 font-serif text-xl text-ink lg:justify-end">
+          <Mail aria-hidden className="size-4 text-accent" />
+          {site.email}
+        </a>
+      </p>
+    </div>
+  );
+}
+
+/** Past events as compact one-line rows, grouped under a heading per year. */
+function PastList({ events }: { events: TourEvent[] }) {
+  const years = [...new Set(events.map((e) => yearOf(e.date)))];
+
+  return (
+    <div className="mt-2">
+      {years.map((year) => (
+        <section key={year} aria-labelledby={`past-${year}`}>
+          <h3
+            id={`past-${year}`}
+            className="mt-8 border-b border-line pb-2 text-sm font-semibold uppercase tracking-[0.12em] text-muted"
+          >
+            {year}
+          </h3>
+          <ol>
+            {events
+              .filter((e) => yearOf(e.date) === year)
+              .map((event) => (
+                <PastRow key={`${event.date}-${event.host}`} event={event} />
+              ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function PastRow({ event }: { event: TourEvent }) {
+  const where = [event.location, event.virtual && "Virtual"].filter(Boolean).join(" · ");
+
+  return (
+    <li className="grid grid-cols-[4.75rem_1fr] items-baseline gap-x-4 border-b border-line py-3 sm:grid-cols-[5.5rem_minmax(0,1fr)_minmax(0,16rem)] sm:gap-x-6">
+      <time dateTime={event.date} className="text-sm font-semibold tabular-nums text-accent">
+        <span className="sr-only">{formatDay(event.date, event.endDate)}</span>
+        <span aria-hidden>
+          {monthShort(event.date)} {dayOf(event.date)}
+          {event.endDate && `–${dayOf(event.endDate)}`}
+        </span>
+      </time>
+
+      <div className="min-w-0">
+        <p className="font-serif text-lg leading-snug">
+          {event.link ? (
+            <a href={event.link.href} target="_blank" rel="noopener noreferrer" className="link">
+              {event.host}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ) : (
+            event.host
+          )}
+        </p>
+        <p className="text-xs uppercase tracking-[0.1em] text-muted">{event.kind}</p>
+        {event.note && <p className="mt-1 max-w-prose text-sm leading-snug text-muted">{event.note}</p>}
+        {where && <p className="mt-0.5 text-sm text-muted sm:hidden">{where}</p>}
+      </div>
+
+      <p className="hidden text-right text-sm text-muted sm:block">{where}</p>
+    </li>
+  );
+}
+
+function EventRow({ event, next }: { event: TourEvent; next: boolean }) {
   return (
     <li
       className={cn(
         "grid grid-cols-[4.25rem_1fr] gap-x-5 gap-y-3 border-b border-line py-6 sm:grid-cols-[5.5rem_1fr_auto] sm:items-center sm:gap-x-8",
-        // Past events are quieter, but only the headline: body text keeps full contrast.
-        past && "[&_h3]:text-muted",
       )}
     >
       <time dateTime={event.date} className="text-center">

@@ -2,16 +2,14 @@
 
 import { useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Award } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { books, type Book } from "@/data/books";
-import { media } from "@/data/media";
+import { coverageFor } from "@/data/media";
 import { cn } from "@/lib/cn";
 import { BookCover } from "./BookCover";
 import { BuyLinks } from "./BuyLinks";
 import { SectionHeading } from "./SectionHeading";
-
-const coverageCount = (slug: string) => media.filter((m) => m.book === slug).length;
 
 /**
  * "The Bookshelf": an accessible tab set (arrow keys move between books).
@@ -119,7 +117,7 @@ export function BookShowcase() {
 }
 
 function BookPanel({ book }: { book: Book }) {
-  const count = coverageCount(book.slug);
+  const { count, summary } = coverageFor(book.slug);
   const latest = book.badge === "Latest Monograph";
 
   return (
@@ -149,6 +147,12 @@ function BookPanel({ book }: { book: Book }) {
           {book.credit && ` · ${book.credit}`}
         </p>
 
+        {book.honor && (
+          <p className="mt-4 flex items-start gap-2 text-sm font-semibold text-accent">
+            <Award aria-hidden className="mt-0.5 size-4 shrink-0" />
+            {book.honor}
+          </p>
+        )}
         <p className="mt-5 max-w-prose leading-relaxed">{book.summary}</p>
 
         <div className="mt-7">
@@ -178,7 +182,7 @@ function BookPanel({ book }: { book: Book }) {
               href={`/books/${book.slug}#coverage`}
               className="inline-flex items-center gap-1.5 hover:text-accent"
             >
-              {count} reviews, interviews &amp; podcasts <ArrowRight aria-hidden className="size-4" />
+              {count} {summary} <ArrowRight aria-hidden className="size-4" />
             </Link>
           )}
         </div>

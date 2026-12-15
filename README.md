@@ -55,10 +55,10 @@ kwall-site/
 │   └── MediaCard.tsx · BuyLinks.tsx · NextAppearance.tsx · ThemeToggle.tsx
 │       SectionHeading.tsx · CopyButton.tsx
 ├── data/                     ← all site content lives here
-│   ├── site.ts               Name, email, X handle, domain, headshot, nav
+│   ├── site.ts               Name, email, social links, domain, headshot, nav
 │   ├── bio.ts                Short + full bio, education, appointments, honors
 │   ├── books.ts              The five books
-│   ├── media.ts              Op-eds, podcasts, reviews, interviews, excerpts (78 items)
+│   ├── media.ts              Op-eds, podcasts, reviews, interviews, excerpts (33 items)
 │   └── events.ts             Tour dates (22 events)
 ├── lib/                      Date formatting, event sorting, `useToday`, `cn`
 ├── tests/                    Content and date checks (`npm test`)
@@ -81,8 +81,9 @@ Everything is in `data/`. Save the file and the site updates.
   `link: { label: "Register", href: "…" }` for a registration or Zoom link.
 - **Add a real cover** — put `polarized.jpg` in `public/covers/` and set
   `cover: "/covers/polarized.jpg"` on that book in `data/books.ts`.
-- **Add a headshot** — put `headshot.jpg` in `public/` and set
-  `headshot: "/headshot.jpg"` in `data/site.ts`. It appears in the About section.
+- **Change the headshot** — replace `public/headshot.jpg` (a 4:5 portrait crop,
+  shown in About and the press kit) and `public/headshot-wide.jpg` (the full
+  photo press can download).
 - **Change the featured book** — set `featuredBook` in `data/site.ts`. The hero
   card, the "Order Book" button, and the press kit follow it.
 
@@ -131,18 +132,15 @@ grep -rn "TODO\|VERIFY" data app components
    approved them.
 2. **Order links** are retailer *search* links (Bookshop.org, Amazon, Barnes &
    Noble). Replace them with direct product pages.
-3. **Covers and headshot** are not included; typographic covers stand in.
+3. **Covers** are the publishers' jackets, in `public/covers/` (sizes recorded in `data/books.ts`).
 4. **Domain.** `site.url` falls back to `https://www.robertakwall.com`, which is
    a guess. Set `NEXT_PUBLIC_SITE_URL` to the real domain.
 5. **Polarized ISBN** (`9798881842505`) was read off the Publishers Weekly URL.
-6. **Links to check:** *The Contrarian* episode is a Google Drive file link; two
-   op-eds had no title in the source document, so their titles come from the
-   URL; the Pittsburgh Jewish Chronicle interview URL looks like it points to a
-   different article.
+6. **Links to check:** *The Contrarian* episode is a Google Drive file link.
 7. **Not listed yet**, because the source documents give no public link:
-   Martini Judaism, College Commons (2026), Common Faith, The Orthonomics
-   Podcast, Call Me Back, In These Times, The Jewish People's Podcast, and the
-   Wisdom Without Walls and AEN webinar recordings. Add them to `data/media.ts`
+   College Commons (2026), Call Me Back, In These Times, The Jewish People's
+   Podcast, and the AEN webinar recording. (Martini Judaism shares its link with
+   Jeffrey Salkin's Religion News Service review, so one entry covers both.) Add them to `data/media.ts`
    when they are published.
 8. Some events in the source list have no city (Beth El Synagogue, Congregation
    B'nai Tikvah, the JNF conference). Add `location` when known.

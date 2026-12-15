@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Award } from "lucide-react";
 import { outlets } from "@/data/bio";
 import { getBook } from "@/data/books";
 import { site } from "@/data/site";
@@ -19,7 +19,7 @@ export function Hero() {
       <div className="wrap grid gap-12 py-14 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-16 lg:py-24">
         {/* ── The scholar ── */}
         <div>
-          <p className="eyebrow">{site.descriptors.join("  ·  ")}</p>
+          <p className="eyebrow">{`${site.descriptors.slice(0, -1).join(", ")}, and ${site.descriptors.at(-1)}`}</p>
           <h1
             id="hero-title"
             className="mt-5 font-serif text-5xl leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl"
@@ -32,8 +32,9 @@ export function Hero() {
             {site.role}
           </p>
           <p className="mt-6 max-w-xl font-serif text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">
-            An internationally renowned scholar of Jewish law and culture, moral rights, and
-            creativity, and a keen observer of the American Jewish community.
+            An internationally renowned scholar and keen observer of the American Jewish community
+            whose work focuses on Jewish law and culture; the intersection of law and social norms;
+            and religion and human creativity.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
@@ -81,12 +82,24 @@ export function Hero() {
               <p className="mt-3 font-serif text-lg italic leading-snug text-cream/85 sm:text-xl">
                 {book.subtitle}
               </p>
+              {book.honor && (
+                <p className="mt-4 hidden items-start gap-2 text-xs font-semibold uppercase leading-relaxed tracking-[0.12em] text-gold sm:flex">
+                  <Award aria-hidden className="mt-px size-4 shrink-0" />
+                  {book.honor}
+                </p>
+              )}
               <p className="mt-4 hidden text-sm leading-relaxed text-cream-muted sm:block">
                 {book.summary}
               </p>
             </div>
           </div>
-          <p className="mt-5 text-sm leading-relaxed text-cream-muted sm:hidden">{book.summary}</p>
+          {book.honor && (
+            <p className="mt-5 flex items-start gap-2 text-xs font-semibold uppercase leading-relaxed tracking-[0.12em] text-gold sm:hidden">
+              <Award aria-hidden className="mt-px size-4 shrink-0" />
+              {book.honor}
+            </p>
+          )}
+          <p className="mt-4 text-sm leading-relaxed text-cream-muted sm:hidden">{book.summary}</p>
 
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href={`/books/${book.slug}#order`} className="btn btn-gold">
