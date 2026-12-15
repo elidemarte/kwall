@@ -124,7 +124,7 @@ async function BookContent({ params }: { params: PageProps<"/books/[slug]">["par
               {!coverage.grouped ? (
                 <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {coverage.items.map((item) => (
-                    <li key={item.url}>
+                    <li key={`${item.kind}-${item.url}`}>
                       <MediaCard item={item} />
                     </li>
                   ))}
@@ -142,7 +142,7 @@ async function BookContent({ params }: { params: PageProps<"/books/[slug]">["par
                       </h3>
                       <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         {group.items.map((item) => (
-                          <li key={item.url}>
+                          <li key={`${item.kind}-${item.url}`}>
                             <MediaCard item={item} />
                           </li>
                         ))}

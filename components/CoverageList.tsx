@@ -39,7 +39,7 @@ export function CoverageRows({ items, className }: { items: MediaItem[]; classNa
   return (
     <ul className={cn("divide-y divide-line", className)}>
       {items.map((item) => (
-        <li key={item.url}>
+        <li key={`${item.kind}-${item.url}`}>
           <a
             href={item.url}
             target="_blank"

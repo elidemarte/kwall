@@ -64,8 +64,11 @@ describe("media", () => {
   });
 
   it("has no duplicate links", () => {
+    // One page may hold two kinds of item (Salkin's review and his podcast), so the key is kind + link.
     const seen = new Set<string>();
-    const dupes = media.map((m) => m.url).filter((u) => (seen.has(u) ? true : (seen.add(u), false)));
+    const dupes = media
+      .map((m) => `${m.kind} ${m.url}`)
+      .filter((u) => (seen.has(u) ? true : (seen.add(u), false)));
     expect(dupes).toEqual([]);
   });
 

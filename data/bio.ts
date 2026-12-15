@@ -52,10 +52,10 @@ export const expertise = [
   { title: "The American Jewish Community", books: ["polarized", "remix-judaism"] },
   {
     title: "The Intersection of Law and Social Norms in Jewish and Secular Legal Contexts",
-    books: ["myth-of-the-cultural-jew", "oxford-handbook-of-jewish-law"],
+    books: ["myth-of-the-cultural-jew", "oxford-handbook-of-jewish-law", "polarized"],
   },
   {
-    title: "The Intersection of Law, Religion and Human Creativity",
+    title: "Religious, Legal and Scientific Perspectives on Human Creativity",
     books: ["soul-of-creativity", "myth-of-the-cultural-jew"],
   },
 ];
@@ -63,7 +63,7 @@ export const expertise = [
 /** What she is available to give, in her wording; shown in the Speaking section. */
 export const speakingFormats = [
   "Synagogue Scholar-in-Residence lectures",
-  "Classes for synagogues and Jewish organizations",
+  "Lectures and classes for synagogues and Jewish organizations",
   "Interfaith programs",
   "Continuing Legal Education lectures",
 ];

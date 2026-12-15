@@ -57,6 +57,7 @@ export const media: MediaItem[] = [
   podcast("Think Twice: Is Jewish Unity in a Polarized Nation Possible?", "JNS", "2026-10", "https://www.jns.org/jns-tv/think-twice/is-jewish-unity-in-a-polarized-nation-possible", { ...P, by: "Hosted by Jonathan Tobin" }),
   podcast("The Jewish Tomorrow", "American Jewish University", "2026-10", "https://podcasts.apple.com/us/podcast/the-jewish-tomorrow-reimagining-the-jewish-future/id1891430740", { ...P, by: "Hosted by Robert Richman" }),
   podcast("A House Divided: Can American Jews Find Common Ground?", "Common Faith", "2026-11", "https://common-faith.simplecast.com/episodes/a-house-divided-can-american-jews-find-common-ground", { ...P, by: "Hosted by Elliot Cosgrove and Jon Frankel" }),
+  podcast("Martini Judaism", "Religion News Service", "2026-11", "https://religionnews.com/2026/10/29/why-american-jews-are-divided/", { ...P, by: "Hosted by Jeffrey Salkin" }),
   podcast("Healing the Fractures, Ep. 64", "Orthonomics", "2026-11", "https://a45f80ea-ae3e-4002-b690-d9a2e3c56207.libsyn.com/64-healing-the-fractures-with-roberta-rosenthal-kwall", { ...P, by: "Hosted by Mark Trencher" }),
 
   // ── Polarized: reviews ─────────────────────────────────────────────────
@@ -65,12 +66,12 @@ export const media: MediaItem[] = [
   review("Review: Polarized", "Jewish Book Council", "2026-09", "https://www.jewishbookcouncil.org/book/polarized-why-american-jews-are-divided-and-what-to-do-about-it", { ...P, by: "Reviewed by Marc Katz" }),
   review("Review: Polarized", "Commentary", "2026-11", "https://www.commentary.org/articles/rabbiabraham/polarized-american-jews-kwall/", { ...P, by: "Reviewed by Steven Abraham" }),
   review("Unstuck in the Middle with You", JJ, "2026-10", "https://jewishjournal.com/culture/arts/books/393684/unstuck-in-the-middle-with-you/", { ...P, by: "Reviewed by Stuart Halpern" }),
-  // The source lists this link twice: as Jeffrey Salkin's review and as his Martini Judaism podcast. One entry covers both.
-  review("Why American Jews Are Divided", "Religion News Service", "2026-11", "https://religionnews.com/2026/10/29/why-american-jews-are-divided/", { ...P, by: "Reviewed by Jeffrey Salkin, with his Martini Judaism podcast" }),
+  // Jeffrey Salkin's review and his Martini Judaism podcast share one Religion News Service page, so both entries use its link.
+  review("Why American Jews Are Divided", "Religion News Service", "2026-11", "https://religionnews.com/2026/10/29/why-american-jews-are-divided/", { ...P, by: "Reviewed by Jeffrey Salkin" }),
 
   // ── Polarized: interviews and excerpt ──────────────────────────────────
   interview("Author interview: Polarized", "JUF News", "2026-09", "https://www.juf.org/jewish-chicago/polarized/", { ...P, by: "With Cindy Sher, editor-in-chief" }),
-  interview("This Law Professor Wants to Build a US Jewish Consensus in an Age of Deep Polarization", "The Times of Israel", "2026-11", "https://www.timesofisrael.com/this-law-professor-wants-to-build-a-us-jewish-consensus-in-an-age-of-deep-polarization/", { ...P, by: "With Andrew Silow-Carroll · also in JTA" }),
+  interview("This Law Professor Wants to Build a US Jewish Consensus in an Age of Deep Polarization", "Jewish Telegraphic Agency · The Times of Israel", "2026-11", "https://www.timesofisrael.com/this-law-professor-wants-to-build-a-us-jewish-consensus-in-an-age-of-deep-polarization/", { ...P, by: "With Andrew Silow-Carroll" }),
   interview("Professor Roberta Kwall Addressing American Jewish Polarization", "Yeshiva University", "2026-10", "https://www.yu.edu/news/straus/professor-roberta-kwall-addressing-american-jewish-polarization", P),
   interview("Polarized: Why American Jews Are Divided", "Judith Magazine", "2026-09", "https://judithmagazine.substack.com/p/polarized-why-american-jews-are-divided", { ...P, by: "With Howard Lovy" }),
   excerpt("Extract: Polarized: Why American Jews are Divided and What to do About It", "Fathom Journal", "2026-09", "https://fathomjournal.org/extract-polarized-why-american-jews-are-divided-and-what-to-do-about/", { ...P }),
@@ -86,6 +87,7 @@ export const media: MediaItem[] = [
   oped("Making the Case for Jewish Ritual", JJ, "2022-09", "https://jewishjournal.com/cover_story/351139/making-the-case-for-jewish-ritual/"),
   oped("A Remixed Yahrzeit Two Years in a Row", "Jewish Book Council", "2020-07", "https://www.jewishbookcouncil.org/pb-daily/a-remixed-yahrzeit-two-years-in-a-row", R),
   oped("Making Jewish Traditions Work for You Doesn’t Have to be an Emergency Approach", JTA, "2020-05", "https://www.jta.org/2020/05/04/ideas/making-traditions-work-for-you-isnt-a-contingency-plan-its-the-authentic-jewish-way"),
+  oped("Disagreement Can Be the Basis of Jewish Unity – Even During a Pandemic", "The Jerusalem Post", "2020-04", "https://www.jpost.com/opinion/disagreement-can-be-the-basis-of-jewish-unity-even-during-a-pandemic-625528"),
   oped("American Orthodox Jews Can and Should Care About Whether Liberal Judaism Thrives", "The Lehrhaus", "2019-10", "https://thelehrhaus.com/timely-thoughts/american-orthodox-jews-can-and-should-care-about-whether-liberal-judaism-thrives/"),
   oped("Saving Conservative Judaism", "Commentary", "2017-04", "https://www.commentary.org/articles/roberta-rosenthal-kwall/saving-conservative-judaism/"),
 
@@ -107,7 +109,7 @@ export const filters = [
   },
   {
     id: "broadcast",
-    label: "Television, Podcasts & Radio",
+    label: "Television & Podcasts",
     test: (m: MediaItem) => m.kind === "tv" || m.kind === "podcast",
   },
   {

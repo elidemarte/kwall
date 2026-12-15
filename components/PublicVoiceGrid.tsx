@@ -85,7 +85,7 @@ export function PublicVoiceGrid() {
         <ul className="coverage-cards mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((item, i) => (
             <motion.li
-              key={`${filter}-${item.url}`}
+              key={`${filter}-${item.kind}-${item.url}`}
               className={cn(item.featured && "sm:col-span-2")}
               initial={i < PREVIEW && filter === "all" ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}

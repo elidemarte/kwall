@@ -33,14 +33,14 @@ export function ContactForm() {
       const body = [
         `Name: ${data.name}`,
         `Email: ${data.email}`,
-        `Organization: ${data.organization || "—"}`,
+        `Organization: ${data.organization}`,
         `Proposed date(s): ${data.dates || "—"}`,
         `Engagement: ${data.engagement}`,
         `Format: ${data.format}`,
         "",
         data.message,
       ].join("\n");
-      const subject = `Speaking inquiry from ${data.organization || data.name}`;
+      const subject = `Speaking inquiry from ${data.organization}`;
       window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       setStatus("opened");
       return;
@@ -73,8 +73,8 @@ export function ContactForm() {
           <input name="email" type="email" required autoComplete="email" className={field} />
         </label>
         <label className={label}>
-          Organization <span className="font-normal text-muted">(optional)</span>
-          <input name="organization" autoComplete="organization" className={field} />
+          Organization
+          <input name="organization" required autoComplete="organization" className={field} />
         </label>
         <label className={label}>
           Proposed date(s) <span className="font-normal text-muted">(optional)</span>

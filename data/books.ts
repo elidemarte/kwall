@@ -34,11 +34,19 @@ export type Book = {
  */
 const retailers = (query: string) => {
   const q = encodeURIComponent(query);
-  return [
-    { label: "Bookshop.org", href: `https://bookshop.org/search?keywords=${q}` },
-    { label: "Amazon", href: `https://www.amazon.com/s?k=${q}` },
-    { label: "Barnes & Noble", href: `https://www.barnesandnoble.com/s/${q}` },
-  ];
+  return {
+    amazon: { label: "Amazon", href: `https://www.amazon.com/s?k=${q}` },
+    others: [
+      { label: "Bookshop.org", href: `https://bookshop.org/search?keywords=${q}` },
+      { label: "Barnes & Noble", href: `https://www.barnesandnoble.com/s/${q}` },
+    ],
+  };
+};
+
+/** Order buttons, Amazon first (at her request), then the publisher if given, then the rest. */
+const withPublisher = (query: string, publisher?: { label: string; href: string }) => {
+  const r = retailers(query);
+  return [r.amazon, ...(publisher ? [publisher] : []), ...r.others];
 };
 
 /**
@@ -64,10 +72,10 @@ export const books: Book[] = [
     ],
     cover: { src: "/covers/polarized.jpg", width: 1200, height: 1918 },
     tone: { bg: "#efe6d0", fg: "#161c33", rule: "#9a2f2a" },
-    buy: [
-      { label: "Bloomsbury", href: "https://www.bloomsbury.com/us/polarized-9798881842505/" },
-      ...retailers("9798881842505"),
-    ],
+    buy: withPublisher("9798881842505", {
+      label: "Bloomsbury",
+      href: "https://www.bloomsbury.com/us/polarized-9798881842505/",
+    }),
     excerpt: {
       label: "Read the excerpt in Fathom Journal",
       href: "https://fathomjournal.org/extract-polarized-why-american-jews-are-divided-and-what-to-do-about/",
@@ -89,10 +97,10 @@ export const books: Book[] = [
     cover: { src: "/covers/remix-judaism.jpg", width: 1200, height: 1800 },
     tone: { bg: "#6f2a2a", fg: "#f6efe2", rule: "#e3c768" },
     // Rowman & Littlefield is now part of Bloomsbury, which sells this (2020) edition directly.
-    buy: [
-      { label: "Bloomsbury", href: "https://www.bloomsbury.com/us/remix-judaism-9781538129555/" },
-      ...retailers("Remix Judaism Roberta Rosenthal Kwall"),
-    ],
+    buy: withPublisher("Remix Judaism Roberta Rosenthal Kwall", {
+      label: "Bloomsbury",
+      href: "https://www.bloomsbury.com/us/remix-judaism-9781538129555/",
+    }),
   },
   {
     slug: "myth-of-the-cultural-jew",
@@ -109,7 +117,7 @@ export const books: Book[] = [
     ],
     cover: { src: "/covers/myth-of-the-cultural-jew.jpg", width: 907, height: 1360 },
     tone: { bg: "#1f433d", fg: "#f6efe2", rule: "#e3c768" },
-    buy: retailers("The Myth of the Cultural Jew Kwall"),
+    buy: withPublisher("The Myth of the Cultural Jew Kwall"),
   },
   {
     slug: "soul-of-creativity",
@@ -126,7 +134,7 @@ export const books: Book[] = [
     ],
     cover: { src: "/covers/soul-of-creativity.jpg", width: 800, height: 1200 },
     tone: { bg: "#39304f", fg: "#f6efe2", rule: "#e3c768" },
-    buy: retailers("The Soul of Creativity Kwall"),
+    buy: withPublisher("The Soul of Creativity Kwall"),
   },
   {
     slug: "oxford-handbook-of-jewish-law",
@@ -144,7 +152,7 @@ export const books: Book[] = [
     ],
     cover: { src: "/covers/oxford-handbook-of-jewish-law.jpg", width: 1168, height: 1700 },
     tone: { bg: "#0f2747", fg: "#f6efe2", rule: "#e3c768" },
-    buy: retailers("The Oxford Handbook of Jewish Law Eleff Kwall Saiman"),
+    buy: withPublisher("The Oxford Handbook of Jewish Law Eleff Kwall Saiman"),
   },
 ];
 
