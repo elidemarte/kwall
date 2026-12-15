@@ -65,7 +65,7 @@ export const books: Book[] = [
     honor: "Shortlisted for the 2026 Jonathan Sacks Book Prize",
     isbn: "9798881842505", // matches the Bloomsbury product page
     summary:
-      "A diagnosis of the rifts running through American Jewish life, and a case for how a divided community can find its way back to one another.",
+      "A diagnosis of the rifts running through American Jewish life, and a prescription for how a divided community can find its way back to one another.",
     description: [
       "American Jews are divided: over religious practice, over politics, and over what they owe to one another. In her fourth monograph, Roberta Rosenthal Kwall examines how those divisions took hold and why they have deepened.",
       "Drawing on her scholarship in Jewish law and culture and on years of writing about the American Jewish community, Kwall goes beyond diagnosis to ask what can be done, and what a shared future might require.",
