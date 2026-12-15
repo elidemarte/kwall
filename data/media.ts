@@ -11,13 +11,11 @@ export type MediaItem = {
   by?: string;
   /** Slug of the book this item is about, if any. Shows it on that book's page. */
   book?: string;
-  /** Included in the press kit's "Selected coverage". */
-  selected?: boolean;
   /** Leads the Public Voice section as a wide card. Mark one item only. */
   featured?: boolean;
 };
 
-type Extra = Pick<MediaItem, "by" | "book" | "selected" | "featured">;
+type Extra = Pick<MediaItem, "by" | "book" | "featured">;
 const make =
   (kind: MediaKind) =>
   (title: string, outlet: string, date: string, url: string, extra: Extra = {}): MediaItem => ({
@@ -50,35 +48,35 @@ const R = { book: "remix-judaism" };
  */
 export const media: MediaItem[] = [
   // ── Polarized: television ──────────────────────────────────────────────
-  tv("American View: Polarized", "i24NEWS", "2026-12", "https://www.youtube.com/watch?v=dHHthIZvgpM", { ...P, by: "With i24NEWS reporter Mike Wagenheim · 30-minute interview", selected: true }),
+  tv("American View: Polarized", "i24NEWS", "2026-12", "https://www.youtube.com/watch?v=dHHthIZvgpM", { ...P, by: "With i24NEWS reporter Mike Wagenheim · 30-minute interview" }),
 
   // ── Polarized: podcasts ────────────────────────────────────────────────
-  podcast("IsraelCast", "JNF-USA", "2026-09", "https://www.jnf.org/menu-3/news-media/israelcast/roberta-rosenthal-kwall", { ...P, by: "Hosted by Steven Shalowitz", selected: true }),
+  podcast("IsraelCast", "JNF-USA", "2026-09", "https://www.jnf.org/menu-3/news-media/israelcast/roberta-rosenthal-kwall", { ...P, by: "Hosted by Steven Shalowitz" }),
   // VERIFY: this is a Google Drive file link; confirm it is shared publicly or replace with the episode page.
   podcast("The Contrarian", "The Contrarian", "2026-09", "https://drive.google.com/file/d/1HhsDg5-23991iNTh8ODfhDpcF-u4Z861/view?usp=drive_link", { ...P, by: "Hosted by David L. Bernstein" }),
-  podcast("Think Twice: Is Jewish Unity in a Polarized Nation Possible?", "JNS", "2026-10", "https://www.jns.org/jns-tv/think-twice/is-jewish-unity-in-a-polarized-nation-possible", { ...P, by: "Hosted by Jonathan Tobin", selected: true }),
+  podcast("Think Twice: Is Jewish Unity in a Polarized Nation Possible?", "JNS", "2026-10", "https://www.jns.org/jns-tv/think-twice/is-jewish-unity-in-a-polarized-nation-possible", { ...P, by: "Hosted by Jonathan Tobin" }),
   podcast("The Jewish Tomorrow", "American Jewish University", "2026-10", "https://podcasts.apple.com/us/podcast/the-jewish-tomorrow-reimagining-the-jewish-future/id1891430740", { ...P, by: "Hosted by Robert Richman" }),
-  podcast("A House Divided: Can American Jews Find Common Ground?", "Common Faith", "2026-11", "https://common-faith.simplecast.com/episodes/a-house-divided-can-american-jews-find-common-ground", { ...P, by: "Hosted by Elliot Cosgrove and Jon Frankel", selected: true }),
+  podcast("A House Divided: Can American Jews Find Common Ground?", "Common Faith", "2026-11", "https://common-faith.simplecast.com/episodes/a-house-divided-can-american-jews-find-common-ground", { ...P, by: "Hosted by Elliot Cosgrove and Jon Frankel" }),
   podcast("Healing the Fractures, Ep. 64", "Orthonomics", "2026-11", "https://a45f80ea-ae3e-4002-b690-d9a2e3c56207.libsyn.com/64-healing-the-fractures-with-roberta-rosenthal-kwall", { ...P, by: "Hosted by Mark Trencher" }),
 
   // ── Polarized: reviews ─────────────────────────────────────────────────
-  review("Review: Polarized", "Publishers Weekly", "2026-08", "https://www.publishersweekly.com/9798881842505", { ...P, selected: true }),
+  review("Review: Polarized", "Publishers Weekly", "2026-08", "https://www.publishersweekly.com/9798881842505", { ...P }),
   review("Diagnosing and Prescribing the Cure for What Ails US Jews", "The Times of Israel", "2026-09", "https://blogs.timesofisrael.com/diagnosing-and-prescribing-the-cure-for-what-ails-us-jews/", { ...P, by: "Reviewed by Jay Tcath" }),
-  review("Review: Polarized", "Jewish Book Council", "2026-09", "https://www.jewishbookcouncil.org/book/polarized-why-american-jews-are-divided-and-what-to-do-about-it", { ...P, by: "Reviewed by Marc Katz", selected: true }),
-  review("Review: Polarized", "Commentary", "2026-11", "https://www.commentary.org/articles/rabbiabraham/polarized-american-jews-kwall/", { ...P, by: "Reviewed by Steven Abraham", selected: true }),
+  review("Review: Polarized", "Jewish Book Council", "2026-09", "https://www.jewishbookcouncil.org/book/polarized-why-american-jews-are-divided-and-what-to-do-about-it", { ...P, by: "Reviewed by Marc Katz" }),
+  review("Review: Polarized", "Commentary", "2026-11", "https://www.commentary.org/articles/rabbiabraham/polarized-american-jews-kwall/", { ...P, by: "Reviewed by Steven Abraham" }),
   review("Unstuck in the Middle with You", JJ, "2026-10", "https://jewishjournal.com/culture/arts/books/393684/unstuck-in-the-middle-with-you/", { ...P, by: "Reviewed by Stuart Halpern" }),
   // The source lists this link twice: as Jeffrey Salkin's review and as his Martini Judaism podcast. One entry covers both.
   review("Why American Jews Are Divided", "Religion News Service", "2026-11", "https://religionnews.com/2026/10/29/why-american-jews-are-divided/", { ...P, by: "Reviewed by Jeffrey Salkin, with his Martini Judaism podcast" }),
 
   // ── Polarized: interviews and excerpt ──────────────────────────────────
   interview("Author interview: Polarized", "JUF News", "2026-09", "https://www.juf.org/jewish-chicago/polarized/", { ...P, by: "With Cindy Sher, editor-in-chief" }),
-  interview("This Law Professor Wants to Build a US Jewish Consensus in an Age of Deep Polarization", "The Times of Israel", "2026-11", "https://www.timesofisrael.com/this-law-professor-wants-to-build-a-us-jewish-consensus-in-an-age-of-deep-polarization/", { ...P, by: "With Andrew Silow-Carroll · also in JTA", selected: true }),
+  interview("This Law Professor Wants to Build a US Jewish Consensus in an Age of Deep Polarization", "The Times of Israel", "2026-11", "https://www.timesofisrael.com/this-law-professor-wants-to-build-a-us-jewish-consensus-in-an-age-of-deep-polarization/", { ...P, by: "With Andrew Silow-Carroll · also in JTA" }),
   interview("Professor Roberta Kwall Addressing American Jewish Polarization", "Yeshiva University", "2026-10", "https://www.yu.edu/news/straus/professor-roberta-kwall-addressing-american-jewish-polarization", P),
   interview("Polarized: Why American Jews Are Divided", "Judith Magazine", "2026-09", "https://judithmagazine.substack.com/p/polarized-why-american-jews-are-divided", { ...P, by: "With Howard Lovy" }),
-  excerpt("Extract: Polarized: Why American Jews are Divided and What to do About It", "Fathom Journal", "2026-09", "https://fathomjournal.org/extract-polarized-why-american-jews-are-divided-and-what-to-do-about/", { ...P, selected: true }),
+  excerpt("Extract: Polarized: Why American Jews are Divided and What to do About It", "Fathom Journal", "2026-09", "https://fathomjournal.org/extract-polarized-why-american-jews-are-divided-and-what-to-do-about/", { ...P }),
 
   // ── Op-eds and other writings ──────────────────────────────────────────
-  oped("Jews Need to Get Personal with God", WSJ, "2026-09", "https://www.wsj.com/opinion/jews-need-to-get-personal-with-god-05635486", { selected: true, featured: true }),
+  oped("Jews Need to Get Personal with God", WSJ, "2026-09", "https://www.wsj.com/opinion/jews-need-to-get-personal-with-god-05635486", { featured: true }),
   oped("Judaism as a Covenant for the Ages", JJ, "2026-09", "https://jewishjournal.com/commentary/columnist/391753/judaism-as-a-covenant-for-the-ages/"),
   oped("Why Can’t We Be Friends?", JJ, "2026-07", "https://jewishjournal.com/commentary/opinion/389873/why-cant-we-be-friends/"),
   oped("The Law and Culture of Civil Same-Sex Marriage", JJ, "2025-11", "https://jewishjournal.com/commentary/columnist/384877/the-law-and-culture-of-civil-same-sex-marriage/"),

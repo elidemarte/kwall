@@ -24,20 +24,16 @@ export const site = {
     { id: "linkedin", label: "LinkedIn", handle: "Roberta Kwall", url: "https://www.linkedin.com/in/roberta-kwall-84179b341/" },
   ],
 
-  /**
-   * Portrait crop (4:5) of the studio headshot, used in About and the hero.
-   * The full-width original is offered to press at /headshot-wide.jpg.
-   */
+  /** Portrait crop (4:5) of the studio headshot, used in About and Speaking. */
   headshot: "/headshot.jpg" as string | null,
-  headshotWide: "/headshot-wide.jpg",
 
   /**
-   * Shows the floating "Colors" button for trying palettes (data/palettes.ts).
+   * Shows the floating settings (gear) button for trying palettes and layouts.
    * Turn off before launch, once a palette is chosen as `defaultPalette`.
    */
   paletteSwitcher: true,
 
-  /** The book the hero, navigation, and press kit treat as the current release. */
+  /** The book the hero and navigation treat as the current release. */
   featuredBook: "polarized",
 } as const;
 

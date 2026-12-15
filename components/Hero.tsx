@@ -117,9 +117,6 @@ export function Hero() {
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
             )}
-            <Link href="/press" className="btn btn-on-navy">
-              Press Kit
-            </Link>
           </div>
 
           <div className="mt-7">

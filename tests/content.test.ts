@@ -75,10 +75,6 @@ describe("media", () => {
     expect(orphans).toEqual([]);
   });
 
-  it("gives the press kit something to show", () => {
-    expect(media.some((m) => m.selected)).toBe(true);
-  });
-
   it("features exactly one item", () => {
     expect(media.filter((m) => m.featured)).toHaveLength(1);
   });
@@ -124,7 +120,7 @@ describe("site settings", () => {
   });
 
   it("points at photo files that exist in public/", () => {
-    for (const path of [site.headshot, site.headshotWide]) {
+    for (const path of [site.headshot]) {
       if (path) expect(existsSync(join(process.cwd(), "public", path)), path).toBe(true);
     }
   });

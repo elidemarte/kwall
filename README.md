@@ -41,7 +41,6 @@ kwall-site/
 │   ├── page.tsx              Home: Hero → Bookshelf → Public Voice → Events → About → Contact
 │   ├── globals.css           Design tokens (light + dark) and shared button/link styles
 │   ├── books/[slug]/page.tsx One page per book: description, order links, related coverage
-│   ├── press/page.tsx        Press kit: book facts, copyable bios, selected coverage
 │   ├── not-found.tsx
 │   ├── sitemap.ts · robots.ts · icon.svg
 ├── components/
@@ -53,7 +52,7 @@ kwall-site/
 │   ├── About.tsx · Contact.tsx · ContactForm.tsx · Footer.tsx
 │   ├── BookCover.tsx         Real jacket if provided, typographic stand-in otherwise
 │   └── MediaCard.tsx · BuyLinks.tsx · NextAppearance.tsx · ThemeToggle.tsx
-│       SectionHeading.tsx · CopyButton.tsx
+│       SectionHeading.tsx · SectionLink.tsx
 ├── data/                     ← all site content lives here
 │   ├── site.ts               Name, email, social links, domain, headshot, nav
 │   ├── bio.ts                Short + full bio, education, appointments, honors
@@ -64,8 +63,7 @@ kwall-site/
 ├── tests/                    Content and date checks (`npm test`)
 ├── .github/workflows/ci.yml  Lint + test + build on every push
 └── public/
-    ├── covers/               Drop cover images here
-    └── press/                Drop downloadable press files here
+    └── covers/               Drop cover images here
 ```
 
 ## Editing content
@@ -75,17 +73,16 @@ Everything is in `data/`. Save the file and the site updates.
 - **Add an op-ed or podcast** — append one line to `data/media.ts`:
   `oped("Title", "Outlet", "2026-12", "https://…")`. Use `podcast`, `review`,
   `interview`, or `excerpt` for other kinds. Add `{ book: "polarized" }` to show
-  it on that book's page, `{ selected: true }` to list it in the press kit.
+  it on that book's page.
 - **Add an event** — append an entry to `data/events.ts`. Events move from
   "Upcoming" to "Past" on their own, based on the visitor's date. Add
   `link: { label: "Register", href: "…" }` for a registration or Zoom link.
 - **Add a real cover** — put `polarized.jpg` in `public/covers/` and set
   `cover: "/covers/polarized.jpg"` on that book in `data/books.ts`.
 - **Change the headshot** — replace `public/headshot.jpg` (a 4:5 portrait crop,
-  shown in About and the press kit) and `public/headshot-wide.jpg` (the full
-  photo press can download).
+  shown in About and the Speaking photo layout).
 - **Change the featured book** — set `featuredBook` in `data/site.ts`. The hero
-  card, the "Order Book" button, and the press kit follow it.
+  card and the "Order Book" button follow it.
 
 ## Tests and CI
 
