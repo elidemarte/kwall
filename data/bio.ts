@@ -52,7 +52,7 @@ export const expertise = [
   { title: "The American Jewish Community", books: ["polarized", "remix-judaism"] },
   {
     title: "The Intersection of Law and Social Norms in Jewish and Secular Legal Contexts",
-    books: ["myth-of-the-cultural-jew", "oxford-handbook-of-jewish-law", "polarized"],
+    books: ["polarized", "myth-of-the-cultural-jew", "oxford-handbook-of-jewish-law"],
   },
   {
     title: "Religious, Legal and Scientific Perspectives on Human Creativity",
