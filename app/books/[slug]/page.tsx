@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,6 +9,7 @@ import { CoverageList } from "@/components/CoverageList";
 import { MediaCard } from "@/components/MediaCard";
 import { books, fullTitle, getBook } from "@/data/books";
 import { coverageFor } from "@/data/media";
+import { SectionLink } from "@/components/SectionLink";
 
 export function generateStaticParams() {
   return books.map((b) => ({ slug: b.slug }));
@@ -23,7 +25,21 @@ export async function generateMetadata({ params }: PageProps<"/books/[slug]">): 
   };
 }
 
-export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
+/**
+ * Reading `params` suspends, so the page body sits in a Suspense boundary: navigating
+ * here can show the page frame at once instead of blocking. Links to book pages use
+ * `prefetch={true}`, which resolves the slug ahead of the click, so in production the
+ * fallback is rarely seen.
+ */
+export default function BookPage({ params }: PageProps<"/books/[slug]">) {
+  return (
+    <Suspense fallback={<div className="min-h-screen" />}>
+      <BookContent params={params} />
+    </Suspense>
+  );
+}
+
+async function BookContent({ params }: { params: PageProps<"/books/[slug]">["params"] }) {
   const book = getBook((await params).slug);
   if (!book) notFound();
 
@@ -34,12 +50,12 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
     <>
       <section className="border-b border-line">
         <div className="wrap py-12 lg:py-20">
-          <Link
+          <SectionLink
             href="/#books"
             className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-ink"
           >
             <ArrowLeft aria-hidden className="size-4" /> The Bookshelf
-          </Link>
+          </SectionLink>
 
           <div className="mt-10 grid gap-10 md:grid-cols-[17rem_1fr] md:gap-16">
             <BookCover book={book} className="max-w-64" priority />
@@ -99,8 +115,8 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
             <h2 id="coverage-title" className="mt-3 font-serif text-4xl tracking-tight">
               In conversation about {book.title}
             </h2>
-            {/* List is the default; the original cards stay for comparison, picked in
-                the palette switcher (data-coverage on <html>, see globals.css). */}
+            {/* Cards is the default; List is the alternative, picked in the settings
+                panel (data-coverage on <html>, see globals.css). */}
             <div className="coverage-list mt-10">
               <CoverageList groups={coverage.groups} grouped={coverage.grouped} items={coverage.items} />
             </div>
@@ -148,7 +164,7 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
           <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
             {others.map((b) => (
               <li key={b.slug}>
-                <Link href={`/books/${b.slug}`} className="group block">
+                <Link href={`/books/${b.slug}`} prefetch className="group block">
                   {/* Jackets differ in shape; seat them on a common baseline (5:8 fits the tallest) so titles line up. */}
                   <div className="flex aspect-[5/8] items-end">
                     <BookCover book={b} className="transition-transform group-hover:-translate-y-1" />

@@ -5,6 +5,7 @@ import { getBook } from "@/data/books";
 import { site } from "@/data/site";
 import { BookCover } from "./BookCover";
 import { NextAppearance } from "./NextAppearance";
+import { SectionLink } from "./SectionLink";
 
 /**
  * Dual-focus hero: the person on the left, the current release on the right.
@@ -38,12 +39,12 @@ export function Hero() {
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link href="/#books" className="btn btn-solid">
+            <SectionLink href="/#books" className="btn btn-solid">
               Explore the Bookshelf <ArrowRight aria-hidden className="size-4" />
-            </Link>
-            <Link href="/#voice" className="btn btn-outline">
+            </SectionLink>
+            <SectionLink href="/#voice" className="btn btn-outline">
               Writing &amp; Media
-            </Link>
+            </SectionLink>
           </div>
 
           <div className="mt-12 border-t border-line pt-6">
@@ -102,7 +103,7 @@ export function Hero() {
           <p className="mt-4 text-sm leading-relaxed text-cream-muted sm:hidden">{book.summary}</p>
 
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href={`/books/${book.slug}#order`} className="btn btn-gold">
+            <Link href={`/books/${book.slug}#order`} prefetch className="btn btn-gold">
               Order Book
             </Link>
             {book.excerpt && (

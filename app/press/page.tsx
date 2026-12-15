@@ -10,6 +10,7 @@ import { fullTitle, getBook } from "@/data/books";
 import { mediaSorted } from "@/data/media";
 import { site } from "@/data/site";
 import { formatMonth } from "@/lib/dates";
+import { SectionLink } from "@/components/SectionLink";
 
 export const metadata: Metadata = {
   title: "Press Kit",
@@ -79,7 +80,7 @@ export default function PressPage() {
             </dl>
             <p className="mt-5 max-w-prose leading-relaxed">{book.summary}</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href={`/books/${book.slug}`} className="btn btn-solid">
+              <Link href={`/books/${book.slug}`} prefetch className="btn btn-solid">
                 Book page
               </Link>
               {book.excerpt && (
@@ -126,9 +127,9 @@ export default function PressPage() {
             </li>
           ))}
         </ul>
-        <Link href="/#voice" className="link mt-6 inline-block text-sm font-semibold">
+        <SectionLink href="/#voice" className="link mt-6 inline-block text-sm font-semibold">
           See all writing and media
-        </Link>
+        </SectionLink>
       </Block>
 
       <Block id="press-assets" title="Photos & covers">
@@ -169,9 +170,9 @@ export default function PressPage() {
         <SocialLinks variant="list" className="mt-5" />
         <p className="mt-5 text-sm text-muted">
           To book a talk, use the{" "}
-          <Link href="/#contact" className="link">
+          <SectionLink href="/#contact" className="link">
             speaking inquiry form
-          </Link>
+          </SectionLink>
           .
         </p>
       </Block>

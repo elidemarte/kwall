@@ -5,6 +5,7 @@ import { expertise, speakingFormats } from "@/data/bio";
 import { getBook } from "@/data/books";
 import { site } from "@/data/site";
 import { TourLine } from "./TourLine";
+import { SectionLink } from "./SectionLink";
 
 /**
  * "Speaking & Teaching". Two layouts are rendered and CSS shows one, picked in the
@@ -37,9 +38,9 @@ function SpeakingBand() {
               interfaith audiences, and the legal community.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/#contact" className="btn btn-gold">
+              <SectionLink href="/#contact" className="btn btn-gold">
                 Invite to Speak <ArrowRight aria-hidden className="size-4" />
-              </Link>
+              </SectionLink>
               <a href={`mailto:${site.email}`} className="btn btn-on-navy">
                 <Mail aria-hidden className="size-4" /> {site.email}
               </a>
@@ -68,7 +69,7 @@ function SpeakingBand() {
                     .filter((b) => b !== undefined)
                     .map((b, i, all) => (
                       <span key={b.slug}>
-                        <Link href={`/books/${b.slug}`} className="italic text-cream hover:text-gold hover:underline">
+                        <Link href={`/books/${b.slug}`} prefetch className="italic text-cream hover:text-gold hover:underline">
                           {b.title}
                         </Link>
                         {i < all.length - 1 && " · "}

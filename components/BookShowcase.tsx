@@ -163,7 +163,7 @@ function BookPanel({ book }: { book: Book }) {
         </div>
 
         <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-line pt-6 text-sm font-semibold">
-          <Link href={`/books/${book.slug}`} className="inline-flex items-center gap-1.5 hover:text-accent">
+          <Link href={`/books/${book.slug}`} prefetch className="inline-flex items-center gap-1.5 hover:text-accent">
             About this book <ArrowRight aria-hidden className="size-4" />
           </Link>
           {book.excerpt && (
@@ -180,6 +180,7 @@ function BookPanel({ book }: { book: Book }) {
           {count > 0 && (
             <Link
               href={`/books/${book.slug}#coverage`}
+              prefetch
               className="inline-flex items-center gap-1.5 hover:text-accent"
             >
               {count} {summary} <ArrowRight aria-hidden className="size-4" />

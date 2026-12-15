@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { CalendarDays } from "lucide-react";
 import { formatDay } from "@/lib/dates";
 import { upcomingEvents } from "@/lib/events";
 import { useToday } from "@/lib/useToday";
+import { SectionLink } from "./SectionLink";
 
 /** One-line pointer to the next tour date, shown at the foot of the hero feature card. */
 export function NextAppearance() {
@@ -12,7 +12,7 @@ export function NextAppearance() {
   if (!next) return null;
 
   return (
-    <Link
+    <SectionLink
       href="/#events"
       className="group flex items-start gap-3 border-t border-cream/15 pt-5 text-sm text-cream-muted"
     >
@@ -25,6 +25,6 @@ export function NextAppearance() {
           {next.host} · {formatDay(next.date, next.endDate)}
         </span>
       </span>
-    </Link>
+    </SectionLink>
   );
 }

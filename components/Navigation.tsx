@@ -7,6 +7,10 @@ import { AnimatePresence, motion } from "motion/react";
 import { nav, site } from "@/data/site";
 import { SocialLinks } from "./SocialLinks";
 import { ThemeToggle } from "./ThemeToggle";
+import { SectionLink } from "./SectionLink";
+
+/** How long the mobile menu takes to open or close. */
+const MENU_CLOSE_MS = 220;
 
 export function Navigation() {
   const [open, setOpen] = useState(false);
@@ -32,21 +36,21 @@ export function Navigation() {
 
         <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex xl:gap-7">
           {nav.map((item) => (
-            <Link
+            <SectionLink
               key={item.href}
               href={item.href}
               className="text-sm text-muted transition-colors hover:text-ink"
             >
               {item.label}
-            </Link>
+            </SectionLink>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
           <SocialLinks className="mr-1 hidden border-r border-line pr-3 md:flex" />
-          <Link href="/#contact" className="btn btn-solid hidden min-h-10 px-4 py-2 sm:inline-flex">
+          <SectionLink href="/#contact" className="btn btn-solid hidden min-h-10 px-4 py-2 sm:inline-flex">
             Invite to Speak
-          </Link>
+          </SectionLink>
           <ThemeToggle />
           <button
             type="button"
@@ -69,19 +73,20 @@ export function Navigation() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.22, ease: "easeOut" }}
+            transition={{ duration: MENU_CLOSE_MS / 1000, ease: "easeOut" }}
             className="overflow-hidden border-t border-line bg-bg lg:hidden"
           >
             <ul className="wrap flex flex-col py-3">
               {[...nav, { label: "Invite to Speak", href: "/#contact" }].map((item) => (
                 <li key={item.href}>
-                  <Link
+                  <SectionLink
                     href={item.href}
                     onClick={() => setOpen(false)}
+                    scrollDelay={MENU_CLOSE_MS + 20}
                     className="block border-b border-line py-3.5 font-serif text-xl last:border-0"
                   >
                     {item.label}
-                  </Link>
+                  </SectionLink>
                 </li>
               ))}
             </ul>

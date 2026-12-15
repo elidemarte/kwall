@@ -71,6 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-palette={defaultPalette}
       data-coverage="cards"
       data-speaking="band"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>

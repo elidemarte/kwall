@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Video } from "lucide-react";
 import { springTour, type TourEvent } from "@/data/events";
 import { site } from "@/data/site";
@@ -10,6 +9,7 @@ import { dayOf, formatDay, monthShort, yearOf } from "@/lib/dates";
 import { pastEvents, upcomingEvents } from "@/lib/events";
 import { useToday } from "@/lib/useToday";
 import { SectionHeading } from "./SectionHeading";
+import { SectionLink } from "./SectionLink";
 
 type View = "upcoming" | "past";
 
@@ -35,9 +35,9 @@ export function EventTimeline() {
             Book talks, lectures, and webinars at synagogues, JCCs, universities, and conferences
             across the country and online.
           </SectionHeading>
-          <Link href="/#contact" className="btn btn-outline">
+          <SectionLink href="/#contact" className="btn btn-outline">
             Invite Prof. Kwall to speak <ArrowRight aria-hidden className="size-4" />
-          </Link>
+          </SectionLink>
         </div>
 
         <div role="group" aria-label="Choose events to show" className="mt-10 flex border-b border-line">

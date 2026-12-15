@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { nav, site } from "@/data/site";
 import { SocialLinks } from "./SocialLinks";
+import { SectionLink } from "./SectionLink";
 
 export function Footer() {
   return (
@@ -34,9 +35,9 @@ export function Footer() {
               </a>
             </li>
             <li>
-              <Link href="/#contact" className="text-muted hover:text-ink">
+              <SectionLink href="/#contact" className="text-muted hover:text-ink">
                 Speaking inquiries
-              </Link>
+              </SectionLink>
             </li>
           </ul>
         </div>
