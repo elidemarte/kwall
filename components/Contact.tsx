@@ -2,6 +2,7 @@ import { Mail } from "lucide-react";
 import { site } from "@/data/site";
 import { ContactForm } from "./ContactForm";
 import { SocialLinks } from "./SocialLinks";
+import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
 export function Contact() {
@@ -32,7 +33,9 @@ export function Contact() {
           </ul>
         </div>
 
-        <ContactForm />
+        <Reveal delay={100}>
+          <ContactForm />
+        </Reveal>
       </div>
     </section>
   );

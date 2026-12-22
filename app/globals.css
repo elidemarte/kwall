@@ -1,55 +1,10 @@
 @import "tailwindcss";
 
-/* Dark mode is driven by a `dark` class on <html> (see ThemeScript). */
-@custom-variant dark (&:where(.dark, .dark *));
-
 /* ── Design tokens ─────────────────────────────────────────────────────── */
-/* Fallback values only. The default palette (Harbor Blue) and every other one
-   are defined in data/palettes.ts and injected by app/layout.tsx. */
+/* The color values (Harbor Blue, light) live in data/theme.ts and are injected
+   by app/layout.tsx as custom properties on :root. */
 :root {
-  --bg: #f8f5ee;
-  --surface: #fffdf8;
-  --sunken: #efeadd;
-  --ink: #171c2e;
-  --muted: #565b6e;
-  --line: rgb(23 28 46 / 0.14);
-  --accent: #7a5c14;
-  --accent-soft: rgb(122 92 20 / 0.1);
-
-  /* The feature panel stays navy in both themes. */
-  --navy: #141a30;
-  --navy-raised: #1c2442;
-  --cream: #f6f1e6;
-  --cream-muted: #aab1c9;
-  --gold: #e3c768;
-  --gold-hover: #eed583;
-  /* Text that sits on a gold fill. */
-  --on-gold: #141a30;
-
   color-scheme: light;
-}
-
-/* Dark is warm charcoal with a clay accent: no navy or gold, which read too
-   close to powerandgreed.com. The navy/gold token names are kept so
-   components need no changes. */
-.dark {
-  --bg: #161412;
-  --surface: #1f1c19;
-  --sunken: #100e0d;
-  --ink: #f2ede6;
-  --muted: #aaa39a;
-  --line: rgb(242 237 230 / 0.14);
-  --accent: #e08a6a;
-  --accent-soft: rgb(224 138 106 / 0.12);
-  --navy: #24201c;
-  --navy-raised: #2d2823;
-  --cream: #f2ede6;
-  --cream-muted: #b5aca2;
-  --gold: #e08a6a;
-  --gold-hover: #e9a088;
-  --on-gold: #1a1310;
-
-  color-scheme: dark;
 }
 
 @theme inline {
@@ -69,18 +24,6 @@
 
   --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
-}
-
-/* Coverage layout (Public Voice and book pages), chosen in the palette switcher. Cards is the default. */
-:root[data-coverage="list"] .coverage-cards,
-:root:not([data-coverage="list"]) .coverage-list {
-  display: none;
-}
-
-/* Speaking & Teaching layout, chosen in the palette switcher. Band is the default. */
-:root[data-speaking="photo"] .speaking-band,
-:root:not([data-speaking="photo"]) .speaking-photo {
-  display: none;
 }
 
 /* ── Base ──────────────────────────────────────────────────────────────── */
@@ -115,6 +58,17 @@ body {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+/* ── Scroll reveals (components/Reveal.tsx) ────────────────────────────── */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal="waiting"] {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  [data-reveal="shown"] {
+    transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 

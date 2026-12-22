@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Award } from "lucide-react";
 import { BookCover } from "@/components/BookCover";
 import { BuyLinks } from "@/components/BuyLinks";
-import { CoverageList } from "@/components/CoverageList";
 import { MediaCard } from "@/components/MediaCard";
 import { books, fullTitle, getBook } from "@/data/books";
 import { coverageFor } from "@/data/media";
@@ -67,7 +66,19 @@ async function BookContent({ params }: { params: PageProps<"/books/[slug]">["par
               {book.honor && (
                 <p className="mt-5 inline-flex items-start gap-2 border border-accent/40 bg-accent-soft px-3 py-2 text-sm font-semibold text-accent">
                   <Award aria-hidden className="mt-0.5 size-4 shrink-0" />
-                  {book.honor}
+                  {book.honorHref ? (
+                    <a
+                      href={book.honorHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-1 underline-offset-4 hover:text-ink"
+                    >
+                      {book.honor}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ) : (
+                    book.honor
+                  )}
                 </p>
               )}
               <p className="mt-6 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
@@ -115,12 +126,7 @@ async function BookContent({ params }: { params: PageProps<"/books/[slug]">["par
             <h2 id="coverage-title" className="mt-3 font-serif text-4xl tracking-tight">
               In conversation about {book.title}
             </h2>
-            {/* Cards is the default; List is the alternative, picked in the settings
-                panel (data-coverage on <html>, see globals.css). */}
-            <div className="coverage-list mt-10">
-              <CoverageList groups={coverage.groups} grouped={coverage.grouped} items={coverage.items} />
-            </div>
-            <div className="coverage-cards">
+            <div>
               {!coverage.grouped ? (
                 <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {coverage.items.map((item) => (
@@ -138,7 +144,6 @@ async function BookContent({ params }: { params: PageProps<"/books/[slug]">["par
                         className="flex items-baseline gap-3 border-b border-line pb-3 text-sm font-semibold uppercase tracking-[0.12em]"
                       >
                         {group.title}
-                        <span className="font-normal tabular-nums text-muted">{group.items.length}</span>
                       </h3>
                       <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         {group.items.map((item) => (

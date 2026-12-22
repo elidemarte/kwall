@@ -11,8 +11,8 @@ featured as the current release without turning the site into a one-book page.
 | --- | --- | --- |
 | Framework | **Next.js 16** (App Router, Turbopack) + **React 19** | Every page is prerendered to static HTML: fast, cheap to host, good for search. |
 | Language | **TypeScript** | Content files are type-checked, so a malformed entry fails the build instead of the page. |
-| Styling | **Tailwind CSS v4** with CSS-variable design tokens | One set of tokens drives both light and dark themes. |
-| Motion | **Motion** (formerly Framer Motion) | Tab, filter, and menu transitions. Honors "reduce motion". |
+| Styling | **Tailwind CSS v4** with CSS-variable design tokens | One set of color tokens (data/theme.ts) drives the whole site. |
+| Motion | **Motion** (formerly Framer Motion) | Section-link scrolling, reveals on scroll, and tab, filter, and menu transitions. Honors "reduce motion". |
 | Icons | **Lucide** | |
 | Fonts | **Newsreader** (display serif) + **Inter** (text) via `next/font` | Self-hosted at build time; no layout shift, no third-party requests. |
 | Content | Plain TypeScript files in `data/` | No CMS, database, or accounts to maintain. |
@@ -37,24 +37,26 @@ npm test         # content checks (see below)
 ```
 kwall-site/
 ├── app/
-│   ├── layout.tsx            Fonts, metadata, theme script, header + footer
+│   ├── layout.tsx            Fonts, metadata, color tokens, header + footer
 │   ├── page.tsx              Home: Hero → Bookshelf → Public Voice → Events → About → Contact
-│   ├── globals.css           Design tokens (light + dark) and shared button/link styles
+│   ├── globals.css           Tailwind token mapping and shared button/link styles
 │   ├── books/[slug]/page.tsx One page per book: description, order links, related coverage
 │   ├── not-found.tsx
 │   ├── sitemap.ts · robots.ts · icon.svg
 ├── components/
-│   ├── Navigation.tsx        Sticky header, mobile menu, theme toggle
+│   ├── Navigation.tsx        Sticky header, mobile menu
 │   ├── Hero.tsx              Dual focus: the scholar (left), the latest release (right)
 │   ├── BookShowcase.tsx      "The Bookshelf" tab set (keyboard accessible)
-│   ├── PublicVoiceGrid.tsx   Filterable media grid with "show more"
+│   ├── PublicVoice.tsx       Tabs; then PublicVoiceCards.tsx (featured picture cards + short list)
+│   │                         or PublicVoiceList.tsx (rows), per `publicVoiceLayout` in site.ts
 │   ├── EventTimeline.tsx     Upcoming / Past switch, split by today's date
 │   ├── About.tsx · Contact.tsx · ContactForm.tsx · Footer.tsx
 │   ├── BookCover.tsx         Real jacket if provided, typographic stand-in otherwise
-│   └── MediaCard.tsx · BuyLinks.tsx · NextAppearance.tsx · ThemeToggle.tsx
+│   └── MediaCard.tsx · BuyLinks.tsx · NextAppearance.tsx
 │       SectionHeading.tsx · SectionLink.tsx
 ├── data/                     ← all site content lives here
 │   ├── site.ts               Name, email, social links, domain, headshot, nav
+│   ├── theme.ts              Site colors (Harbor Blue), contrast-checked by the tests
 │   ├── bio.ts                Short + full bio, education, appointments, honors
 │   ├── books.ts              The five books
 │   ├── media.ts              Op-eds, podcasts, reviews, interviews, excerpts (33 items)
@@ -63,7 +65,8 @@ kwall-site/
 ├── tests/                    Content and date checks (`npm test`)
 ├── .github/workflows/ci.yml  Lint + test + build on every push
 └── public/
-    └── covers/               Drop cover images here
+    ├── covers/               Drop cover images here
+    └── media/                Pictures for featured Public Voice cards (`image` in media.ts)
 ```
 
 ## Editing content
@@ -80,7 +83,7 @@ Everything is in `data/`. Save the file and the site updates.
 - **Add a real cover** — put `polarized.jpg` in `public/covers/` and set
   `cover: "/covers/polarized.jpg"` on that book in `data/books.ts`.
 - **Change the headshot** — replace `public/headshot.jpg` (a 4:5 portrait crop,
-  shown in About and the Speaking photo layout).
+  shown in the Speaking section).
 - **Change the featured book** — set `featuredBook` in `data/site.ts`. The hero
   card and the "Order Book" button follow it.
 

@@ -103,7 +103,7 @@ export function Hero() {
           <p className="mt-4 text-sm leading-relaxed text-cream-muted sm:hidden">{book.summary}</p>
 
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href={`/books/${book.slug}#order`} prefetch className="btn btn-gold">
+            <Link href={`/books/${book.slug}`} prefetch className="btn btn-gold">
               Order Book
             </Link>
             {book.excerpt && (

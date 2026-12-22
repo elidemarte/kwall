@@ -1,12 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { nav, site } from "@/data/site";
 import { SocialLinks } from "./SocialLinks";
-import { ThemeToggle } from "./ThemeToggle";
 import { SectionLink } from "./SectionLink";
 
 /** How long the mobile menu takes to open or close. */
@@ -26,13 +24,14 @@ export function Navigation() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-bg/90 backdrop-blur-md">
       <div className="wrap flex h-16 items-center justify-between gap-4">
-        <Link
+        <SectionLink
           href="/"
           className="font-serif text-lg leading-none tracking-tight sm:text-xl"
           onClick={() => setOpen(false)}
+          scrollDelay={open ? MENU_CLOSE_MS + 20 : 0}
         >
           {site.name}
-        </Link>
+        </SectionLink>
 
         <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex xl:gap-7">
           {nav.map((item) => (
@@ -51,7 +50,6 @@ export function Navigation() {
           <SectionLink href="/#contact" className="btn btn-solid hidden min-h-10 px-4 py-2 sm:inline-flex">
             Invite to Speak
           </SectionLink>
-          <ThemeToggle />
           <button
             type="button"
             className="inline-flex size-10 items-center justify-center border border-line lg:hidden"

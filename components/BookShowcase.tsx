@@ -9,6 +9,7 @@ import { coverageFor } from "@/data/media";
 import { cn } from "@/lib/cn";
 import { BookCover } from "./BookCover";
 import { BuyLinks } from "./BuyLinks";
+import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
 /**
@@ -45,7 +46,7 @@ export function BookShowcase() {
           Sixteen years of books on Jewish law and culture, creativity, and the rights of authors.
         </SectionHeading>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-[19rem_1fr] lg:gap-12">
+        <Reveal className="mt-12 grid gap-8 lg:grid-cols-[19rem_1fr] lg:gap-12">
           <div
             role="tablist"
             aria-label="Books"
@@ -110,7 +111,7 @@ export function BookShowcase() {
               </motion.div>
             </AnimatePresence>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -183,7 +184,7 @@ function BookPanel({ book }: { book: Book }) {
               prefetch
               className="inline-flex items-center gap-1.5 hover:text-accent"
             >
-              {count} {summary} <ArrowRight aria-hidden className="size-4" />
+              {summary.charAt(0).toUpperCase() + summary.slice(1)} <ArrowRight aria-hidden className="size-4" />
             </Link>
           )}
         </div>

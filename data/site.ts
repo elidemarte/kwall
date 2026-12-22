@@ -28,10 +28,11 @@ export const site = {
   headshot: "/headshot.jpg" as string | null,
 
   /**
-   * Shows the floating settings (gear) button for trying palettes and layouts.
-   * Turn off before launch, once a palette is chosen as `defaultPalette`.
+   * How the home page's Public Voice section looks. "cards": featured pieces as
+   * picture cards, then a short list. "list": every piece as a row,
+   * featured ones raised in the list. Both follow the same tabs.
    */
-  paletteSwitcher: true,
+  publicVoiceLayout: "cards" as "cards" | "list",
 
   /** The book the hero and navigation treat as the current release. */
   featuredBook: "polarized",

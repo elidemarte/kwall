@@ -40,10 +40,12 @@ type Props = {
   className?: string;
   /** Square icon buttons (header) or icon + handle rows (contact, press). */
   variant?: "icons" | "list";
+  /** Set on a navy background (icons only). */
+  onNavy?: boolean;
 };
 
 /** Her social profiles, in the order set in data/site.ts. */
-export function SocialLinks({ className, variant = "icons" }: Props) {
+export function SocialLinks({ className, variant = "icons", onNavy }: Props) {
   if (variant === "list") {
     return (
       <ul className={cn("space-y-3", className)}>
@@ -78,7 +80,10 @@ export function SocialLinks({ className, variant = "icons" }: Props) {
             rel="noopener noreferrer"
             aria-label={`${s.label} (opens in a new tab)`}
             title={s.label}
-            className="inline-flex size-9 items-center justify-center text-muted transition-colors hover:text-ink"
+            className={cn(
+              "inline-flex size-9 items-center justify-center transition-colors",
+              onNavy ? "text-cream-muted hover:text-cream" : "text-muted hover:text-ink",
+            )}
           >
             <Mark id={s.id} className="size-[1.05rem]" />
           </a>

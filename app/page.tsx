@@ -3,7 +3,7 @@ import { BookShowcase } from "@/components/BookShowcase";
 import { Contact } from "@/components/Contact";
 import { EventTimeline } from "@/components/EventTimeline";
 import { Hero } from "@/components/Hero";
-import { PublicVoiceGrid } from "@/components/PublicVoiceGrid";
+import { PublicVoice } from "@/components/PublicVoice";
 import { Speaking } from "@/components/Speaking";
 
 export default function HomePage() {
@@ -11,7 +11,7 @@ export default function HomePage() {
     <>
       <Hero />
       <BookShowcase />
-      <PublicVoiceGrid />
+      <PublicVoice />
       <Speaking />
       <EventTimeline />
       <About />

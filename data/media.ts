@@ -1,4 +1,4 @@
-export type MediaKind = "oped" | "excerpt" | "tv" | "podcast" | "review" | "interview";
+export type MediaKind = "oped" | "excerpt" | "podcast" | "review" | "interview";
 
 export type MediaItem = {
   kind: MediaKind;
@@ -11,11 +11,19 @@ export type MediaItem = {
   by?: string;
   /** Slug of the book this item is about, if any. Shows it on that book's page. */
   book?: string;
-  /** Leads the Public Voice section as a wide card. Mark one item only. */
+  /**
+   * A 16:9 picture for the item's featured card (e.g. a video still), under public/media/.
+   * Without one, the card shows the outlet's name in type instead.
+   */
+  image?: string;
+  /**
+   * Leads Public Voice in each tab it belongs to, newest first: as a card in the
+   * cards layout, as a larger row in the list layout. The tests allow up to three.
+   */
   featured?: boolean;
 };
 
-type Extra = Pick<MediaItem, "by" | "book" | "featured">;
+type Extra = Pick<MediaItem, "by" | "book" | "featured" | "image">;
 const make =
   (kind: MediaKind) =>
   (title: string, outlet: string, date: string, url: string, extra: Extra = {}): MediaItem => ({
@@ -29,7 +37,6 @@ const make =
 
 const oped = make("oped");
 const excerpt = make("excerpt");
-const tv = make("tv");
 const podcast = make("podcast");
 const review = make("review");
 const interview = make("interview");
@@ -47,8 +54,13 @@ const R = { book: "remix-judaism" };
  * Order does not matter; the site sorts by date, newest first.
  */
 export const media: MediaItem[] = [
-  // ── Polarized: television ──────────────────────────────────────────────
-  tv("American View: Polarized", "i24NEWS", "2026-12", "https://www.youtube.com/watch?v=dHHthIZvgpM", { ...P, by: "With i24NEWS reporter Mike Wagenheim · 30-minute interview" }),
+  // ── Polarized: television interview (a video, filed with interviews) ────
+  interview("American View: Polarized", "i24NEWS", "2026-12", "https://www.youtube.com/watch?v=dHHthIZvgpM", {
+    ...P,
+    by: "With i24NEWS reporter Mike Wagenheim · 30-minute interview",
+    image: "/media/i24-american-view-studio.jpg",
+    featured: true,
+  }),
 
   // ── Polarized: podcasts ────────────────────────────────────────────────
   podcast("IsraelCast", "JNF-USA", "2026-09", "https://www.jnf.org/menu-3/news-media/israelcast/roberta-rosenthal-kwall", { ...P, by: "Hosted by Steven Shalowitz" }),
@@ -91,6 +103,9 @@ export const media: MediaItem[] = [
   oped("American Orthodox Jews Can and Should Care About Whether Liberal Judaism Thrives", "The Lehrhaus", "2019-10", "https://thelehrhaus.com/timely-thoughts/american-orthodox-jews-can-and-should-care-about-whether-liberal-judaism-thrives/"),
   oped("Saving Conservative Judaism", "Commentary", "2017-04", "https://www.commentary.org/articles/roberta-rosenthal-kwall/saving-conservative-judaism/"),
 
+  // ── Remix Judaism: review ──────────────────────────────────────────────
+  review("The Books That Got Away", "Moment Magazine", "2021-01", "https://momentmag.com/books-that-got-away/", { ...R, by: "Remix Judaism among the 2020 favorites of Amy E. Schwartz, opinion and book editor" }),
+
   // ── Remix Judaism: podcasts ────────────────────────────────────────────
   podcast("Remix Judaism: the podcast series", "The Jewish Living Lab", "2022-10", "https://jewishlivinglab.com/remix-judaism/", { ...R, by: "Co-hosted with Rabbi Avi Finegold, March 2020 – October 2022" }),
   podcast("A Rabbi and a Lawyer Walk into a Bar, Ep. 22", "A Rabbi and a Lawyer Walk into a Bar", "2023-02", "https://rabbilawyerbar.com/ep-22-remix-podcast/", { ...R, by: "Hosted by Rabbi Asher Lopatin and John Geiringer" }),
@@ -108,9 +123,9 @@ export const filters = [
     test: (m: MediaItem) => m.kind === "oped" || m.kind === "excerpt",
   },
   {
-    id: "broadcast",
-    label: "Television & Podcasts",
-    test: (m: MediaItem) => m.kind === "tv" || m.kind === "podcast",
+    id: "podcasts",
+    label: "Podcasts",
+    test: (m: MediaItem) => m.kind === "podcast",
   },
   {
     id: "coverage",
@@ -124,7 +139,6 @@ export type FilterId = (typeof filters)[number]["id"];
 export const kindLabel: Record<MediaKind, string> = {
   oped: "Op-Ed",
   excerpt: "Excerpt",
-  tv: "Television",
   podcast: "Podcast",
   review: "Review",
   interview: "Interview",
@@ -134,7 +148,6 @@ export const kindLabel: Record<MediaKind, string> = {
 const coverageGroups: { title: string; noun: string; kinds: MediaKind[] }[] = [
   { title: "Reviews", noun: "reviews", kinds: ["review"] },
   { title: "Interviews & Excerpts", noun: "interviews", kinds: ["interview", "excerpt"] },
-  { title: "Television", noun: "television", kinds: ["tv"] },
   { title: "Podcasts", noun: "podcasts", kinds: ["podcast"] },
   { title: "Essays", noun: "essays", kinds: ["oped"] },
 ];

@@ -9,6 +9,8 @@ export type Book = {
   badge?: string;
   /** A prize or distinction, shown prominently wherever the book is featured. */
   honor?: string;
+  /** Where the honor was announced. Links the honor line on the book's own page. */
+  honorHref?: string;
   /** For edited volumes: how she is credited. */
   credit?: string;
   isbn?: string;
@@ -88,6 +90,9 @@ export const books: Book[] = [
     publisher: "Rowman & Littlefield",
     year: 2020,
     kind: "monograph",
+    // The article calls its list "a few favorites that came over my desk" (Amy E. Schwartz), not an award or best-of list.
+    honor: "Highlighted in Moment Magazine's favorite books ofsho 2020",
+    honorHref: "https://momentmag.com/books-that-got-away/",
     summary:
       "A guide to making Jewish tradition personally meaningful, written for Jews who are not strictly observant but want a tradition worth passing on.",
     description: [
@@ -117,7 +122,11 @@ export const books: Book[] = [
     ],
     cover: { src: "/covers/myth-of-the-cultural-jew.jpg", width: 907, height: 1360 },
     tone: { bg: "#1f433d", fg: "#f6efe2", rule: "#e3c768" },
-    buy: withPublisher("The Myth of the Cultural Jew Kwall"),
+    // The paperback (2016) page; the hardback is 9780195373707.
+    buy: withPublisher("The Myth of the Cultural Jew Kwall", {
+      label: "Oxford University Press",
+      href: "https://global.oup.com/academic/product/the-myth-of-the-cultural-jew-9780190627256",
+    }),
   },
   {
     slug: "soul-of-creativity",
@@ -134,7 +143,10 @@ export const books: Book[] = [
     ],
     cover: { src: "/covers/soul-of-creativity.jpg", width: 800, height: 1200 },
     tone: { bg: "#39304f", fg: "#f6efe2", rule: "#e3c768" },
-    buy: withPublisher("The Soul of Creativity Kwall"),
+    buy: withPublisher("The Soul of Creativity Kwall", {
+      label: "Stanford University Press",
+      href: "https://www.sup.org/books/law/soul-creativity",
+    }),
   },
   {
     slug: "oxford-handbook-of-jewish-law",
@@ -152,7 +164,10 @@ export const books: Book[] = [
     ],
     cover: { src: "/covers/oxford-handbook-of-jewish-law.jpg", width: 1168, height: 1700 },
     tone: { bg: "#0f2747", fg: "#f6efe2", rule: "#e3c768" },
-    buy: withPublisher("The Oxford Handbook of Jewish Law Eleff Kwall Saiman"),
+    buy: withPublisher("The Oxford Handbook of Jewish Law Eleff Kwall Saiman", {
+      label: "Oxford University Press",
+      href: "https://global.oup.com/academic/product/the-oxford-handbook-of-jewish-law-9780197508305",
+    }),
   },
 ];
 

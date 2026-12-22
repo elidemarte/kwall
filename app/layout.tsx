@@ -5,8 +5,7 @@ import { site } from "@/data/site";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { MotionSettings } from "@/components/MotionSettings";
-import { PaletteSwitcher } from "@/components/PaletteSwitcher";
-import { defaultPalette, paletteCss, palettes } from "@/data/palettes";
+import { themeCss } from "@/data/theme";
 
 const newsreader = Newsreader({
   variable: "--font-newsreader",
@@ -39,17 +38,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e141c", // dark Harbor Blue, the default
+  themeColor: "#f6f8fb", // Harbor Blue page background (data/theme.ts)
 };
-
-/**
- * Runs before first paint so a saved light choice and palette apply without a flash.
- * Dark is the default (the <html> element is rendered with `dark`); the system
- * preference is deliberately ignored.
- * A `?palette=<id>` link picks (and remembers) a palette, for sharing a preview.
- * Kept inline and dependency-free on purpose.
- */
-const themeScript = `(function(){var d=document.documentElement,ids=${JSON.stringify(palettes.map((p) => p.id))};try{d.classList.toggle("dark",localStorage.getItem("theme")!=="light");var q=new URLSearchParams(location.search).get("palette");if(q&&ids.indexOf(q)>-1)localStorage.setItem("palette",q);var p=localStorage.getItem("palette");if(p&&ids.indexOf(p)>-1)d.dataset.palette=p;if(localStorage.getItem("coverage")==="list")d.dataset.coverage="list";if(localStorage.getItem("speaking")==="photo")d.dataset.speaking="photo"}catch(e){}})()`;
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -67,16 +57,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`dark ${newsreader.variable} ${inter.variable} antialiased`}
-      data-palette={defaultPalette}
-      data-coverage="cards"
-      data-speaking="band"
+      className={`${newsreader.variable} ${inter.variable} antialiased`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
-        <style dangerouslySetInnerHTML={{ __html: paletteCss() }} />
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <style dangerouslySetInnerHTML={{ __html: themeCss() }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
@@ -96,7 +82,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <Footer />
-          {site.paletteSwitcher && <PaletteSwitcher />}
         </MotionSettings>
       </body>
     </html>

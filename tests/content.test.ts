@@ -10,7 +10,7 @@ import { expertise } from "@/data/bio";
 import { books, getBook } from "@/data/books";
 import { CONTENT_AS_OF, events, springTour } from "@/data/events";
 import { filters, media } from "@/data/media";
-import { defaultPalette, palettes, type Tokens } from "@/data/palettes";
+import { theme, type Tokens } from "@/data/theme";
 import { site } from "@/data/site";
 
 const isHttpsUrl = (value: string) => {
@@ -44,6 +44,10 @@ describe("books", () => {
     expect(book.buy.length).toBeGreaterThan(0);
     for (const link of book.buy) expect(isHttpsUrl(link.href), link.href).toBe(true);
     if (book.excerpt) expect(isHttpsUrl(book.excerpt.href), book.excerpt.href).toBe(true);
+    if (book.honorHref) {
+      expect(book.honor, "honorHref needs an honor to link").toBeTruthy();
+      expect(isHttpsUrl(book.honorHref), book.honorHref).toBe(true);
+    }
     if (book.cover) {
       expect(book.cover.src.startsWith("/covers/"), "cover must be under /public/covers").toBe(true);
       expect(existsSync(join(process.cwd(), "public", book.cover.src)), book.cover.src).toBe(true);
@@ -61,6 +65,10 @@ describe("media", () => {
     expect(isHttpsUrl(item.url), item.url).toBe(true);
     expect(item.url, "strip tracking parameters").not.toMatch(/[?&]utm_/);
     if (item.book) expect(getBook(item.book), `unknown book "${item.book}"`).toBeDefined();
+    if (item.image) {
+      expect(item.image.startsWith("/media/"), "image must be under /public/media").toBe(true);
+      expect(existsSync(join(process.cwd(), "public", item.image)), item.image).toBe(true);
+    }
   });
 
   it("has no duplicate links", () => {
@@ -78,8 +86,10 @@ describe("media", () => {
     expect(orphans).toEqual([]);
   });
 
-  it("features exactly one item", () => {
-    expect(media.filter((m) => m.featured)).toHaveLength(1);
+  it("features at least one item, and not so many the list is empty", () => {
+    const featured = media.filter((m) => m.featured).length;
+    expect(featured).toBeGreaterThan(0);
+    expect(featured).toBeLessThanOrEqual(3);
   });
 
   it("has no category filter too thin to be worth a button", () => {
@@ -140,7 +150,7 @@ describe("site settings", () => {
   });
 });
 
-describe("color palettes", () => {
+describe("colors", () => {
   const luminance = (hex: string) => {
     const n = parseInt(hex.slice(1), 16);
     const [r, g, b] = [16, 8, 0]
@@ -160,24 +170,15 @@ describe("color palettes", () => {
     ["accent", "bg"], ["accent", "surface"], ["accent", "sunken"],
     ["bg", "ink"], // solid buttons
     ["onPanel", "panel"], ["onPanelMuted", "panel"], ["highlight", "panel"],
+    ["onPanel", "panelRaised"], ["onPanelMuted", "panelRaised"], ["highlight", "panelRaised"],
     ["onHighlight", "highlight"], ["onHighlight", "highlightHover"],
   ];
 
-  it("has unique ids and a valid default", () => {
-    const ids = palettes.map((p) => p.id);
-    expect(new Set(ids).size).toBe(ids.length);
-    expect(ids).toContain(defaultPalette);
+  it("meets WCAG AA contrast", () => {
+    for (const key of Object.keys(theme) as (keyof Tokens)[]) expect(theme[key], key).toMatch(/^#[0-9a-f]{6}$/);
+    const failing = pairs
+      .map(([fg, bg]) => ({ pair: `${fg} on ${bg}`, ratio: +contrast(theme[fg], theme[bg]).toFixed(2) }))
+      .filter((r) => r.ratio < 4.5);
+    expect(failing).toEqual([]);
   });
-
-  it.each(palettes.flatMap((p) => (["light", "dark"] as const).map((mode) => ({ p, mode }))))(
-    "$p.name ($mode) meets WCAG AA contrast",
-    ({ p, mode }) => {
-      const t = p[mode];
-      for (const key of Object.keys(t) as (keyof Tokens)[]) expect(t[key], key).toMatch(/^#[0-9a-f]{6}$/);
-      const failing = pairs
-        .map(([fg, bg]) => ({ pair: `${fg} on ${bg}`, ratio: +contrast(t[fg], t[bg]).toFixed(2) }))
-        .filter((r) => r.ratio < 4.5);
-      expect(failing).toEqual([]);
-    },
-  );
 });
