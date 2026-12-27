@@ -22,12 +22,12 @@ export function MediaCard({ item }: { item: MediaItem }) {
       rel="noopener noreferrer"
       className="group relative flex h-full flex-col border border-line bg-surface p-6 transition-colors hover:border-ink"
     >
-      <div className="flex items-center justify-between gap-3 text-xs uppercase tracking-[0.12em]">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs uppercase tracking-[0.12em]">
         <span className="inline-flex items-center gap-2 font-semibold text-accent">
           <Icon aria-hidden className="size-3.5" />
           {kindLabel[item.kind]}
         </span>
-        <time dateTime={item.date} className="text-muted">
+        <time dateTime={item.date} className="whitespace-nowrap text-muted">
           {formatMonth(item.date)}
         </time>
       </div>

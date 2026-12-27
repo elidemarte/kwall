@@ -44,7 +44,7 @@ export function About() {
         <div className="mt-12 grid gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
           <Reveal className="space-y-6 font-serif text-xl leading-relaxed lg:flex lg:flex-col lg:justify-between">
             {longBio.map((p, i) => (
-              <p key={i} className={i === 0 ? "" : "text-[1.15rem] text-muted"}>
+              <p key={i} className={i === 0 ? "" : "text-[1.15rem]"}>
                 {p}
               </p>
             ))}

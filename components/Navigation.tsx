@@ -74,22 +74,25 @@ export function Navigation() {
             transition={{ duration: MENU_CLOSE_MS / 1000, ease: "easeOut" }}
             className="overflow-hidden border-t border-line bg-bg lg:hidden"
           >
-            <ul className="wrap flex flex-col py-3">
-              {[...nav, { label: "Invite to Speak", href: "/#contact" }].map((item) => (
-                <li key={item.href}>
-                  <SectionLink
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    scrollDelay={MENU_CLOSE_MS + 20}
-                    className="block border-b border-line py-3.5 font-serif text-xl last:border-0"
-                  >
-                    {item.label}
-                  </SectionLink>
-                </li>
-              ))}
-            </ul>
-            <div className="wrap border-t border-line py-3">
-              <SocialLinks className="-ml-2" />
+            {/* Scrolls by itself when the screen is shorter than the menu, e.g. a phone on its side. */}
+            <div className="max-h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain">
+              <ul className="wrap flex flex-col py-3">
+                {[...nav, { label: "Invite to Speak", href: "/#contact" }].map((item) => (
+                  <li key={item.href}>
+                    <SectionLink
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      scrollDelay={MENU_CLOSE_MS + 20}
+                      className="block border-b border-line py-3.5 font-serif text-xl last:border-0"
+                    >
+                      {item.label}
+                    </SectionLink>
+                  </li>
+                ))}
+              </ul>
+              <div className="wrap border-t border-line py-3">
+                <SocialLinks className="-ml-2" />
+              </div>
             </div>
           </motion.nav>
         )}

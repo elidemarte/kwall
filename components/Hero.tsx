@@ -77,7 +77,7 @@ export function Hero() {
           <div className="mt-7 grid grid-cols-[minmax(0,9.5rem)_1fr] items-start gap-6 sm:grid-cols-[minmax(0,11.5rem)_1fr] sm:gap-8">
             <BookCover book={book} priority />
             <div>
-              <h2 id="feature-title" className="font-serif text-4xl leading-none sm:text-5xl">
+              <h2 id="feature-title" className="font-serif text-3xl leading-none min-[360px]:text-4xl sm:text-5xl">
                 {book.title}
               </h2>
               <p className="mt-3 font-serif text-lg italic leading-snug text-cream/85 sm:text-xl">

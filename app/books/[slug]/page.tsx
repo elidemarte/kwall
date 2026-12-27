@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Award } from "lucide-react";
 import { BookCover } from "@/components/BookCover";
 import { BuyLinks } from "@/components/BuyLinks";
+import { ChapterNote } from "@/components/ChapterNote";
 import { MediaCard } from "@/components/MediaCard";
 import { books, fullTitle, getBook } from "@/data/books";
 import { coverageFor } from "@/data/media";
@@ -91,6 +92,11 @@ async function BookContent({ params }: { params: PageProps<"/books/[slug]">["par
                 {book.description.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
+                {book.chapter && (
+                  <p>
+                    <ChapterNote title={book.chapter} />
+                  </p>
+                )}
               </div>
 
               <div id="order" className="mt-10 border-t border-line pt-8">
@@ -176,7 +182,7 @@ async function BookContent({ params }: { params: PageProps<"/books/[slug]">["par
                   </div>
                   <span className="mt-4 block font-serif text-xl leading-tight group-hover:underline">{b.title}</span>
                   <span className="mt-1 block text-xs uppercase tracking-[0.12em] text-muted">
-                    {b.publisher} · {b.year}
+                    {b.publisher} <span className="whitespace-nowrap">· {b.year}</span>
                   </span>
                 </Link>
               </li>

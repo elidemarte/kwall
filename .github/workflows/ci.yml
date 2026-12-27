@@ -1,5 +1,5 @@
-# Runs on every push and pull request: lint, content tests, then a production
-# build (which also type-checks). Deployment is handled separately by the host
+# Runs on every push and pull request: lint, content tests, a production
+# build (which also type-checks), then layout checks in Chrome. Deployment is handled separately by the host
 # (Vercel or Netlify), which builds and publishes each push on its own.
 name: CI
 
@@ -26,3 +26,5 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      # Needs the build above; runs in the Chrome already on the runner.
+      - run: npm run test:layout

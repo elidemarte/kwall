@@ -13,6 +13,8 @@ export type Book = {
   honorHref?: string;
   /** For edited volumes: how she is credited. */
   credit?: string;
+  /** For edited volumes: the title of her own chapter, set in italics after the copy. */
+  chapter?: string;
   isbn?: string;
   /** One or two sentences for cards. */
   summary: string;
@@ -31,13 +33,15 @@ export type Book = {
 };
 
 /**
- * TODO before launch: these are retailer *search* links, which always resolve.
+ * Amazon links go straight to the book: `asin` is the code after /dp/ in its Amazon
+ * address (everything after that code is tracking and can be dropped).
+ * TODO before launch: the other two are retailer *search* links, which always resolve.
  * Swap in direct product-page URLs when you have them.
  */
-const retailers = (query: string) => {
+const retailers = (asin: string, query: string) => {
   const q = encodeURIComponent(query);
   return {
-    amazon: { label: "Amazon", href: `https://www.amazon.com/s?k=${q}` },
+    amazon: { label: "Amazon", href: `https://www.amazon.com/dp/${asin}` },
     others: [
       { label: "Bookshop.org", href: `https://bookshop.org/search?keywords=${q}` },
       { label: "Barnes & Noble", href: `https://www.barnesandnoble.com/s/${q}` },
@@ -46,8 +50,8 @@ const retailers = (query: string) => {
 };
 
 /** Order buttons, Amazon first (at her request), then the publisher if given, then the rest. */
-const withPublisher = (query: string, publisher?: { label: string; href: string }) => {
-  const r = retailers(query);
+const withPublisher = (asin: string, query: string, publisher?: { label: string; href: string }) => {
+  const r = retailers(asin, query);
   return [r.amazon, ...(publisher ? [publisher] : []), ...r.others];
 };
 
@@ -74,7 +78,7 @@ export const books: Book[] = [
     ],
     cover: { src: "/covers/polarized.jpg", width: 1200, height: 1918 },
     tone: { bg: "#efe6d0", fg: "#161c33", rule: "#9a2f2a" },
-    buy: withPublisher("9798881842505", {
+    buy: withPublisher("B0GP8W5P1M", "9798881842505", {
       label: "Bloomsbury",
       href: "https://www.bloomsbury.com/us/polarized-9798881842505/",
     }),
@@ -91,7 +95,7 @@ export const books: Book[] = [
     year: 2020,
     kind: "monograph",
     // The article calls its list "a few favorites that came over my desk" (Amy E. Schwartz), not an award or best-of list.
-    honor: "Highlighted in Moment Magazine's favorite books ofsho 2020",
+    honor: "Highlighted in Moment Magazine's favorite books of 2020",
     honorHref: "https://momentmag.com/books-that-got-away/",
     summary:
       "A guide to making Jewish tradition personally meaningful, written for Jews who are not strictly observant but want a tradition worth passing on.",
@@ -102,7 +106,7 @@ export const books: Book[] = [
     cover: { src: "/covers/remix-judaism.jpg", width: 1200, height: 1800 },
     tone: { bg: "#6f2a2a", fg: "#f6efe2", rule: "#e3c768" },
     // Rowman & Littlefield is now part of Bloomsbury, which sells this (2020) edition directly.
-    buy: withPublisher("Remix Judaism Roberta Rosenthal Kwall", {
+    buy: withPublisher("1538163640", "Remix Judaism Roberta Rosenthal Kwall", {
       label: "Bloomsbury",
       href: "https://www.bloomsbury.com/us/remix-judaism-9781538129555/",
     }),
@@ -123,7 +127,7 @@ export const books: Book[] = [
     cover: { src: "/covers/myth-of-the-cultural-jew.jpg", width: 907, height: 1360 },
     tone: { bg: "#1f433d", fg: "#f6efe2", rule: "#e3c768" },
     // The paperback (2016) page; the hardback is 9780195373707.
-    buy: withPublisher("The Myth of the Cultural Jew Kwall", {
+    buy: withPublisher("0190627255", "The Myth of the Cultural Jew Kwall", {
       label: "Oxford University Press",
       href: "https://global.oup.com/academic/product/the-myth-of-the-cultural-jew-9780190627256",
     }),
@@ -136,14 +140,14 @@ export const books: Book[] = [
     year: 2010,
     kind: "monograph",
     summary:
-      "The case for protecting an author’s rights of attribution and integrity in American law, grounded in the inner, intrinsic side of creative work.",
+      "The case for protecting an author’s rights of attribution and integrity in American law, grounded in religious and secular theories of human creativity.",
     description: [
       "American copyright law protects the economic value of creative work far better than it protects the author’s personal bond with it. The Soul of Creativity makes the case for changing that.",
       "Drawing on law, creativity theory, and religious and philosophical accounts of inspiration, Kwall argues that authorship has an intrinsic dimension the law should recognize, and proposes a moral rights framework for attribution and integrity suited to the United States.",
     ],
     cover: { src: "/covers/soul-of-creativity.jpg", width: 800, height: 1200 },
     tone: { bg: "#39304f", fg: "#f6efe2", rule: "#e3c768" },
-    buy: withPublisher("The Soul of Creativity Kwall", {
+    buy: withPublisher("0804763674", "The Soul of Creativity Kwall", {
       label: "Stanford University Press",
       href: "https://www.sup.org/books/law/soul-creativity",
     }),
@@ -157,14 +161,15 @@ export const books: Book[] = [
     kind: "edited",
     badge: "Edited Volume",
     credit: "Co-editor and contributor",
+    chapter: "Lawmaking in the Conservative Movement: A Balance of Law and Norms",
     summary:
-      "A major scholarly reference on Jewish law, co-edited by Kwall with Zev Eleff and Chaim Saiman. She also contributed to the volume.",
+      "A major scholarly reference on Jewish law, co-edited by Kwall with Zev Eleff and Chaim Saiman.",
     description: [
-      "The Oxford Handbook of Jewish Law brings together leading scholars to survey the field. Kwall served as co-editor with Zev Eleff and Chaim Saiman, and is also a contributor.",
+      "The Oxford Handbook of Jewish Law brings together leading scholars to survey the field. Kwall served as co-editor with Zev Eleff and Chaim Saiman.",
     ],
     cover: { src: "/covers/oxford-handbook-of-jewish-law.jpg", width: 1168, height: 1700 },
     tone: { bg: "#0f2747", fg: "#f6efe2", rule: "#e3c768" },
-    buy: withPublisher("The Oxford Handbook of Jewish Law Eleff Kwall Saiman", {
+    buy: withPublisher("0197508308", "The Oxford Handbook of Jewish Law Eleff Kwall Saiman", {
       label: "Oxford University Press",
       href: "https://global.oup.com/academic/product/the-oxford-handbook-of-jewish-law-9780197508305",
     }),

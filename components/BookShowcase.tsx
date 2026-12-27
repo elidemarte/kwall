@@ -9,6 +9,7 @@ import { coverageFor } from "@/data/media";
 import { cn } from "@/lib/cn";
 import { BookCover } from "./BookCover";
 import { BuyLinks } from "./BuyLinks";
+import { ChapterNote } from "./ChapterNote";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
@@ -43,7 +44,8 @@ export function BookShowcase() {
     <section id="books" aria-labelledby="books-title" className="border-b border-line py-20 lg:py-28">
       <div className="wrap">
         <SectionHeading id="books-title" eyebrow="The Bookshelf" title="Four monographs and a handbook">
-          Sixteen years of books on Jewish law and culture, creativity, and the rights of authors.
+          Sixteen years and counting of books on Jewish law and culture, human creativity, and the
+          rights of authors.
         </SectionHeading>
 
         <Reveal className="mt-12 grid gap-8 lg:grid-cols-[19rem_1fr] lg:gap-12">
@@ -51,7 +53,7 @@ export function BookShowcase() {
             role="tablist"
             aria-label="Books"
             onKeyDown={onKeyDown}
-            className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:border-t lg:border-line lg:px-0 lg:pb-0"
+            className="grid gap-2 sm:grid-cols-3 lg:flex lg:flex-col lg:gap-0 lg:border-t lg:border-line"
           >
             {books.map((b, i) => {
               const selected = i === active;
@@ -69,7 +71,7 @@ export function BookShowcase() {
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setActive(i)}
                   className={cn(
-                    "relative w-64 shrink-0 whitespace-nowrap border px-4 py-3.5 text-left transition-colors lg:w-auto lg:whitespace-normal lg:border-x-0 lg:border-t-0 lg:py-5 lg:pl-5",
+                    "relative flex min-w-0 flex-col border px-4 py-3.5 text-left transition-colors lg:border-x-0 lg:border-t-0 lg:py-5 lg:pl-5",
                     selected
                       ? "border-ink bg-surface lg:border-line"
                       : "border-line text-muted hover:text-ink",
@@ -82,7 +84,7 @@ export function BookShowcase() {
                       className="absolute inset-y-0 left-0 hidden w-0.5 bg-accent lg:block"
                     />
                   )}
-                  <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                  <span className="flex flex-wrap items-center gap-x-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                     {b.year}
                     {b.badge && <span className="text-accent">· {b.badge}</span>}
                   </span>
@@ -154,7 +156,10 @@ function BookPanel({ book }: { book: Book }) {
             {book.honor}
           </p>
         )}
-        <p className="mt-5 max-w-prose leading-relaxed">{book.summary}</p>
+        <p className="mt-5 max-w-prose leading-relaxed">
+          {book.summary}
+          {book.chapter && <> <ChapterNote title={book.chapter} /></>}
+        </p>
 
         <div className="mt-7">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted">

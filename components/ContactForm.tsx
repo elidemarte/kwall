@@ -80,9 +80,9 @@ export function ContactForm() {
           Proposed date(s) <span className="font-normal text-muted">(optional)</span>
           <input name="dates" placeholder="e.g. Spring 2027" className={field} />
         </label>
-        <label className={label}>
+        <label className={`${label} sm:col-span-2`}>
           Engagement
-          <select name="engagement" defaultValue="Book talk on Polarized" className={field}>
+          <select name="engagement" defaultValue="Book talk on Polarized" className={`${field} text-ellipsis`}>
             <option>Book talk on Polarized</option>
             {speakingFormats.map((f) => (
               <option key={f}>{f}</option>
@@ -90,7 +90,7 @@ export function ContactForm() {
             <option>Other</option>
           </select>
         </label>
-        <label className={label}>
+        <label className={`${label} sm:col-span-2`}>
           Format
           <select name="format" defaultValue="In person" className={field}>
             <option>In person</option>

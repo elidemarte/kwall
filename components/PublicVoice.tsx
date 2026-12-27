@@ -30,8 +30,8 @@ export function PublicVoice() {
     <section id="voice" aria-labelledby="voice-title" className="border-b border-line bg-sunken py-20 lg:py-28">
       <div className="wrap">
         <SectionHeading id="voice-title" eyebrow="Public Voice" title="Writing, commentary, and conversation">
-          Opinion pieces, podcast appearances, and coverage of the books, from The Wall Street
-          Journal and Commentary to the major Jewish media.
+          Opinion pieces, television and podcast appearances, and book coverage in a wide variety of
+          national and Jewish-themed media.
         </SectionHeading>
 
         <Reveal role="group" aria-label="Filter by category" className="mt-10 flex flex-wrap gap-2">

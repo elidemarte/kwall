@@ -109,7 +109,10 @@ function FeaturedCard({ item, wide }: { item: MediaItem; wide: boolean }) {
               alt=""
               fill
               sizes={wide ? "(min-width: 1024px) 30rem, 100vw" : "(min-width: 768px) 36rem, 100vw"}
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              className={cn(
+                "object-cover transition-transform duration-500 group-hover:scale-[1.03]",
+                wide && "lg:object-right",
+              )}
             />
             {video && (
               <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 bg-gold px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--on-gold)]">

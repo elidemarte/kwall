@@ -212,7 +212,7 @@ function PastRow({ event }: { event: TourEvent }) {
   const where = [event.location, event.virtual && "Virtual"].filter(Boolean).join(" · ");
 
   return (
-    <li className="grid grid-cols-[4.75rem_1fr] items-baseline gap-x-4 border-b border-cream/15 py-3 sm:grid-cols-[5.5rem_minmax(0,1fr)_minmax(0,16rem)] sm:gap-x-6">
+    <li className="grid grid-cols-[4.75rem_1fr] items-baseline gap-x-4 border-b border-cream/15 py-3 sm:grid-cols-[5.5rem_minmax(0,1fr)_minmax(0,10.5rem)] sm:gap-x-6 md:grid-cols-[5.5rem_minmax(0,1fr)_minmax(0,16rem)]">
       <time dateTime={event.date} className="text-sm font-semibold tabular-nums text-gold">
         <span className="sr-only">{formatDay(event.date, event.endDate)}</span>
         <span aria-hidden>

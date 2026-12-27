@@ -32,9 +32,9 @@ export function Speaking() {
             Speaking &amp; Teaching
           </h2>
           <p className="mt-6 max-w-[31em] font-serif text-xl leading-relaxed text-muted">
-            Professor Kwall speaks and teaches for congregations, community organizations and legal
-            audiences across the country, drawing on her scholarship in Jewish law and culture and her
-            writing on the American Jewish community.
+            Professor Kwall addresses congregations, community organizations and legal audiences
+            across the country, drawing on her scholarship in Jewish law and culture and her writing on
+            secular and Jewish law and the American Jewish community.
           </p>
 
           <ul className="mt-11 space-y-4">

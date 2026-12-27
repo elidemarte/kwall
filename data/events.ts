@@ -19,7 +19,7 @@ export type TourEvent = {
  * This date is only what the server-rendered HTML assumes before the page
  * hydrates in the browser; bump it whenever you edit this file.
  */
-export const CONTENT_AS_OF = "2026-12-14";
+export const CONTENT_AS_OF = "2026-12-27";
 
 /**
  * Source: "Event list for Roberta Kwall" (Polarized tour). Add new events anywhere; they are sorted on display.
@@ -93,16 +93,16 @@ export const events: TourEvent[] = [
   },
   { date: "2026-11-22", host: "Congregation B’nai Tikvah", kind: "Book talk" },
   {
-    date: "2027-01-19",
-    host: "Mothers Against College Antisemitism",
-    kind: "Webinar, featured speaker",
-    virtual: true,
-  },
-  {
     date: "2027-01-21",
     host: "JCC Dayton",
     kind: "Jewish Book Council book talk",
     location: "Dayton, OH",
+    virtual: true,
+  },
+  {
+    date: "2027-02-04",
+    host: "Mothers Against College Antisemitism",
+    kind: "Webinar, featured speaker",
     virtual: true,
   },
   {

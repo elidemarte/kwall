@@ -98,13 +98,16 @@ Everything is in `data/`. Save the file and the site updates.
 - `dates.test.ts` checks date formatting and the upcoming/past event split,
   including multi-day events.
 
-`.github/workflows/ci.yml` runs lint, tests, and a production build on every
+`.github/workflows/ci.yml` runs lint, tests, a production build, and the layout checks on every
 push to `main` and on every pull request, once the project is on GitHub.
 Deployment is not part of that workflow: Vercel or Netlify builds and publishes
 each push by itself.
 
-There are no component or browser tests yet. Those are tied to layout and
-wording, so they are better added once the design is settled.
+`npm run test:layout` (after `npm run build`) opens every page in Google Chrome at
+22 widths, from a small phone to a large monitor, and fails if any text runs off
+the page or out of its box. It also opens each book tab, Public Voice filter, the
+past events and the mobile menu. Run it after changing layout or adding long
+titles. The checks are in `tests/layout/`; CI runs them too.
 
 ## The speaking-inquiry form
 
@@ -130,8 +133,8 @@ grep -rn "TODO\|VERIFY" data app components
 1. **Book copy.** The summaries and descriptions in `data/books.ts` were written
    for this build. They are not publisher jacket copy and Prof. Kwall has not
    approved them.
-2. **Order links** are retailer *search* links (Bookshop.org, Amazon, Barnes &
-   Noble). Replace them with direct product pages.
+2. **Order links** for Bookshop.org and Barnes & Noble are *search* links. Replace
+   them with direct product pages. (Amazon links are already direct.)
 3. **Covers** are the publishers' jackets, in `public/covers/` (sizes recorded in `data/books.ts`).
 4. **Domain.** `site.url` falls back to `https://www.robertakwall.com`, which is
    a guess. Set `NEXT_PUBLIC_SITE_URL` to the real domain.
