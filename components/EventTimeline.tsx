@@ -64,8 +64,7 @@ export function EventTimeline() {
                     : "border-transparent text-cream-muted hover:text-cream",
                 )}
               >
-                {t.label}{" "}
-                <span className="font-normal tabular-nums text-cream-muted">({lists[t.id].length})</span>
+                {t.label}
               </button>
             ))}
           </div>
@@ -77,8 +76,7 @@ export function EventTimeline() {
               {showTour && <TourSummary />}
               {showTour && lists.upcoming.length > 0 && (
                 <h3 className="mt-10 text-sm font-semibold uppercase tracking-[0.12em]">
-                  Virtual events{" "}
-                  <span className="font-normal tabular-nums text-cream-muted">{lists.upcoming.length}</span>
+                  Virtual events
                 </h3>
               )}
               {lists.upcoming.length === 0 ? (
