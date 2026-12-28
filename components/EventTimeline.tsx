@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, Mail, MapPin, Video } from "lucide-react";
+import { flushSync } from "react-dom";
+import { ArrowRight, ArrowUpRight, ChevronUp, Mail, MapPin, Video } from "lucide-react";
 import { springTour, type TourEvent } from "@/data/events";
 import { site } from "@/data/site";
 import { cn } from "@/lib/cn";
@@ -170,6 +171,15 @@ function PastList({ events }: { events: TourEvent[] }) {
   }, []);
 
   const shown = fit === null ? events : events.slice(0, fit + extra);
+  const expanded = fit !== null && shown.length > fit;
+
+  /** Back to the starting rows, keeping the end of the shorter list on screen and in focus. */
+  const collapse = () => {
+    flushSync(() => setExtra(0));
+    footer.current?.scrollIntoView({ block: "center" });
+    footer.current?.querySelector("button")?.focus({ preventScroll: true });
+  };
+
   const years = [...new Set(shown.map((e) => yearOf(e.date)))];
 
   return (
@@ -195,11 +205,23 @@ function PastList({ events }: { events: TourEvent[] }) {
       <p aria-live="polite" className="sr-only">
         Showing {shown.length} of {events.length} past events
       </p>
-      {(fit === null || shown.length < events.length) && (
-        <div ref={footer} className="mt-auto flex justify-center pt-6">
-          <button type="button" onClick={() => setExtra((n) => n + PAST_STEP)} className="btn btn-on-navy">
-            Show more
-          </button>
+      {(fit === null || expanded || shown.length < events.length) && (
+        <div ref={footer} className="mt-auto flex items-center justify-center gap-2 pt-6">
+          {(fit === null || shown.length < events.length) && (
+            <button type="button" onClick={() => setExtra((n) => n + PAST_STEP)} className="btn btn-on-navy">
+              Show more
+            </button>
+          )}
+          {expanded && (
+            <button
+              type="button"
+              onClick={collapse}
+              aria-label="Show fewer past events"
+              className="grid size-11 place-items-center text-cream-muted transition-colors hover:text-cream"
+            >
+              <ChevronUp aria-hidden className="size-4" />
+            </button>
+          )}
         </div>
       )}
     </div>
