@@ -31,7 +31,7 @@ export const site = {
    * The browser-tab icon. "initials": RK on navy. "headshot": her portrait in a circle.
    * The files are in public/icons/. Phone home screens always use the portrait.
    */
-  favicon: "initials" as "initials" | "headshot",
+  favicon: "headshot" as "initials" | "headshot",
 
   /**
    * How the home page's Public Voice section looks. "cards": featured pieces as
