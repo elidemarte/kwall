@@ -11,7 +11,7 @@ import { books, getBook } from "@/data/books";
 import { CONTENT_AS_OF, events, springTour } from "@/data/events";
 import { filters, media } from "@/data/media";
 import { theme, type Tokens } from "@/data/theme";
-import { site } from "@/data/site";
+import { favicons, site } from "@/data/site";
 
 const isHttpsUrl = (value: string) => {
   try {
@@ -133,7 +133,8 @@ describe("site settings", () => {
   });
 
   it("points at photo files that exist in public/", () => {
-    for (const path of [site.headshot]) {
+    const icons = Object.values(favicons).map((f) => f.url);
+    for (const path of [site.headshot, ...icons, "/icons/apple-touch-icon.png"]) {
       if (path) expect(existsSync(join(process.cwd(), "public", path)), path).toBe(true);
     }
   });

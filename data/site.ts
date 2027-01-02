@@ -28,6 +28,12 @@ export const site = {
   headshot: "/headshot.jpg" as string | null,
 
   /**
+   * The browser-tab icon. "initials": RK on navy. "headshot": her portrait in a circle.
+   * The files are in public/icons/. Phone home screens always use the portrait.
+   */
+  favicon: "initials" as "initials" | "headshot",
+
+  /**
    * How the home page's Public Voice section looks. "cards": featured pieces as
    * picture cards, then a short list. "list": every piece as a row,
    * featured ones raised in the list. Both follow the same tabs.
@@ -36,6 +42,12 @@ export const site = {
 
   /** The book the hero and navigation treat as the current release. */
   featuredBook: "polarized",
+} as const;
+
+/** The file behind each `site.favicon` choice. */
+export const favicons = {
+  initials: { url: "/icons/initials.svg", type: "image/svg+xml" },
+  headshot: { url: "/icons/headshot.png", type: "image/png" },
 } as const;
 
 export const nav = [

@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Newsreader } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
-import { site } from "@/data/site";
+import { favicons, site } from "@/data/site";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { MotionSettings } from "@/components/MotionSettings";
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
     template: `%s · ${site.name}`,
   },
   description: site.description,
+  icons: { icon: favicons[site.favicon], apple: "/icons/apple-touch-icon.png" },
   openGraph: {
     type: "website",
     siteName: site.name,
@@ -83,6 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <Footer />
         </MotionSettings>
+        <Analytics />
       </body>
     </html>
   );

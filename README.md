@@ -42,7 +42,7 @@ kwall-site/
 │   ├── globals.css           Tailwind token mapping and shared button/link styles
 │   ├── books/[slug]/page.tsx One page per book: description, order links, related coverage
 │   ├── not-found.tsx
-│   ├── sitemap.ts · robots.ts · icon.svg
+│   ├── sitemap.ts · robots.ts  (the favicon is `favicon` in site.ts)
 ├── components/
 │   ├── Navigation.tsx        Sticky header, mobile menu
 │   ├── Hero.tsx              Dual focus: the scholar (left), the latest release (right)
